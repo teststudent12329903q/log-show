@@ -1,0 +1,92 @@
+[
+  {
+    "service_name": "gateway-service",
+    "exception_type": "Database connection pool exhausted",
+    "root_cause": "Connection pool size too small to handle peak traffic",
+    "solution": "1. Increase connection pool size; 2. Optimize SQL queries; 3. Add connection pool monitoring",
+    "risk_level": "High",
+    "suggestion_priority": "P0",
+    "detected_at": "2026-06-04 16:32:34"
+  },
+  {
+    "service_name": "auth-service",
+    "exception_type": "Third-party API timeout",
+    "root_cause": "Network fluctuation causing timeout",
+    "solution": "1. Increase retry attempts; 2. Set reasonable timeout; 3. Add circuit breaker mechanism",
+    "risk_level": "Medium",
+    "suggestion_priority": "P1",
+    "detected_at": "2026-06-04 15:32:34"
+  },
+  {
+    "service_name": "user-service",
+    "exception_type": "Memory leak",
+    "root_cause": "Object not released",
+    "solution": "1. Check object lifecycle; 2. Use weak references; 3. Add GC monitoring",
+    "risk_level": "High",
+    "suggestion_priority": "P0",
+    "detected_at": "2026-06-04 14:32:34"
+  },
+  {
+    "service_name": "order-service",
+    "exception_type": "Cache breakdown",
+    "root_cause": "Hot key massive access",
+    "solution": "1. Pre-heat hot data; 2. Use Bloom filter; 3. Increase cache expiration time",
+    "risk_level": "Medium",
+    "suggestion_priority": "P1",
+    "detected_at": "2026-06-04 13:32:34"
+  },
+  {
+    "service_name": "pay-service",
+    "exception_type": "MQ message accumulation",
+    "root_cause": "Consumer consumption speed slow",
+    "solution": "1. Increase consumer count; 2. Optimize consumption logic; 3. Add message monitoring",
+    "risk_level": "Low",
+    "suggestion_priority": "P2",
+    "detected_at": "2026-06-04 12:32:34"
+  },
+  {
+    "service_name": "goods-service",
+    "exception_type": "Database connection pool exhausted",
+    "root_cause": "Connection pool size too small to handle peak traffic",
+    "solution": "1. Increase connection pool size; 2. Optimize SQL queries; 3. Add connection pool monitoring",
+    "risk_level": "High",
+    "suggestion_priority": "P0",
+    "detected_at": "2026-06-04 11:32:34"
+  },
+  {
+    "service_name": "cart-service",
+    "exception_type": "Third-party API timeout",
+    "root_cause": "Network fluctuation causing timeout",
+    "solution": "1. Increase retry attempts; 2. Set reasonable timeout; 3. Add circuit breaker mechanism",
+    "risk_level": "Medium",
+    "suggestion_priority": "P1",
+    "detected_at": "2026-06-04 10:32:34"
+  },
+  {
+    "service_name": "notify-service",
+    "exception_type": "Memory leak",
+    "root_cause": "Object not released",
+    "solution": "1. Check object lifecycle; 2. Use weak references; 3. Add GC monitoring",
+    "risk_level": "High",
+    "suggestion_priority": "P0",
+    "detected_at": "2026-06-04 09:32:34"
+  },
+  {
+    "service_name": "gateway-service",
+    "exception_type": "Cache breakdown",
+    "root_cause": "Hot key massive access",
+    "solution": "1. Pre-heat hot data; 2. Use Bloom filter; 3. Increase cache expiration time",
+    "risk_level": "Medium",
+    "suggestion_priority": "P1",
+    "detected_at": "2026-06-04 08:32:34"
+  },
+  {
+    "service_name": "auth-service",
+    "exception_type": "MQ message accumulation",
+    "root_cause": "Consumer consumption speed slow",
+    "solution": "1. Increase consumer count; 2. Optimize consumption logic; 3. Add message monitoring",
+    "risk_level": "Low",
+    "suggestion_priority": "P2",
+    "detected_at": "2026-06-04 07:32:34"
+  }
+]

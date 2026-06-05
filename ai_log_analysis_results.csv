@@ -1,0 +1,11 @@
+﻿service_name,exception_type,root_cause,solution,risk_level,suggestion_priority
+gateway-service,Database connection pool exhausted,Connection pool size too small to handle peak traffic,1. Increase connection pool size; 2. Optimize SQL queries; 3. Add connection pool monitoring,High,P0
+auth-service,Third-party API timeout,Network fluctuation causing timeout,1. Increase retry attempts; 2. Set reasonable timeout; 3. Add circuit breaker mechanism,Medium,P1
+user-service,Memory leak,Object not released,1. Check object lifecycle; 2. Use weak references; 3. Add GC monitoring,High,P0
+order-service,Cache breakdown,Hot key massive access,1. Pre-heat hot data; 2. Use Bloom filter; 3. Increase cache expiration time,Medium,P1
+pay-service,MQ message accumulation,Consumer consumption speed slow,1. Increase consumer count; 2. Optimize consumption logic; 3. Add message monitoring,Low,P2
+goods-service,Database connection pool exhausted,Connection pool size too small to handle peak traffic,1. Increase connection pool size; 2. Optimize SQL queries; 3. Add connection pool monitoring,High,P0
+cart-service,Third-party API timeout,Network fluctuation causing timeout,1. Increase retry attempts; 2. Set reasonable timeout; 3. Add circuit breaker mechanism,Medium,P1
+notify-service,Memory leak,Object not released,1. Check object lifecycle; 2. Use weak references; 3. Add GC monitoring,High,P0
+gateway-service,Cache breakdown,Hot key massive access,1. Pre-heat hot data; 2. Use Bloom filter; 3. Increase cache expiration time,Medium,P1
+auth-service,MQ message accumulation,Consumer consumption speed slow,1. Increase consumer count; 2. Optimize consumption logic; 3. Add message monitoring,Low,P2

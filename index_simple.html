@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Log Analysis Platform</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #1a1a2e; color: #fff; padding: 20px; }
+        .dashboard { max-width: 1400px; margin: 0 auto; }
+        .header { text-align: center; margin-bottom: 30px; }
+        .header h1 { font-size: 28px; color: #00d4ff; }
+        .header p { color: #888; margin-top: 5px; }
+        
+        .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 30px; }
+        .stat-card { background: #16213e; border-radius: 12px; padding: 20px; text-align: center; }
+        .stat-card h3 { color: #888; font-size: 14px; margin-bottom: 10px; }
+        .stat-card .value { font-size: 32px; font-weight: bold; }
+        .stat-card.error .value { color: #ff4757; }
+        .stat-card.warn .value { color: #ffa502; }
+        .stat-card.info .value { color: #2ed573; }
+        .stat-card.debug .value { color: #70a1ff; }
+
+        .section { background: #16213e; border-radius: 12px; padding: 25px; margin-bottom: 20px; }
+        .section-title { font-size: 20px; margin-bottom: 20px; color: #00d4ff; }
+        
+        .service-flow { display: flex; flex-wrap: wrap; gap: 15px; }
+        .service-node { background: #0f3460; border-radius: 8px; padding: 15px 25px; text-align: center; min-width: 140px; }
+        .service-name { font-weight: bold; margin-bottom: 8px; }
+        .status-badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 12px; }
+        .status-badge.critical { background: #ff4757; }
+        .status-badge.warning { background: #ffa502; color: #000; }
+        .status-badge.healthy { background: #2ed573; color: #000; }
+        
+        .analysis-list { list-style: none; }
+        .analysis-item { background: #0f3460; padding: 15px; border-radius: 8px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+        .risk-high { color: #ff4757; }
+        .risk-medium { color: #ffa502; }
+        
+        .table-container { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #2a3f5f; }
+        th { background: #0f3460; color: #888; font-weight: normal; }
+        .status-indicator { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+        .status-indicator.critical { background: #ff4757; }
+        .status-indicator.warning { background: #ffa502; }
+        .status-indicator.healthy { background: #2ed573; }
+
+        .summary-row { display: flex; gap: 20px; margin-bottom: 20px; }
+        .summary-item { padding: 10px 20px; border-radius: 8px; }
+        .summary-item.critical { background: rgba(255,71,87,0.2); }
+        .summary-item.warning { background: rgba(255,165,2,0.2); }
+        .summary-item.healthy { background: rgba(46,213,115,0.2); }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <div class="header">
+            <h1>Smart Log Analysis Platform</h1>
+            <p>Real-time Microservice Log Monitoring Dashboard</p>
+        </div>
+
+        <!-- Service Flow Status -->
+        <div class="section">
+            <div class="section-title">Service Flow Status</div>
+            <div class="summary-row">
+                <div class="summary-item critical">Critical: <span id="critical-count">1</span></div>
+                <div class="summary-item warning">Warning: <span id="warning-count">2</span></div>
+                <div class="summary-item healthy">Healthy: <span id="healthy-count">5</span></div>
+            </div>
+            <div class="service-flow" id="service-flow">
+                <!-- Service nodes will be generated here -->
+            </div>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="grid">
+            <div class="stat-card error">
+                <h3>Error Logs</h3>
+                <div class="value" id="stat-error">3</div>
+            </div>
+            <div class="stat-card warn">
+                <h3>Warning Logs</h3>
+                <div class="value" id="stat-warn">4</div>
+            </div>
+            <div class="stat-card info">
+                <h3>Info Logs</h3>
+                <div class="value" id="stat-info">5</div>
+            </div>
+            <div class="stat-card debug">
+                <h3>Debug Logs</h3>
+                <div class="value" id="stat-debug">0</div>
+            </div>
+        </div>
+
+        <!-- AI Log Analysis -->
+        <div class="section">
+            <div class="section-title">AI Log Analysis</div>
+            <ul class="analysis-list" id="analysis-list">
+                <!-- Analysis items will be generated here -->
+            </ul>
+        </div>
+
+        <!-- Performance Logs -->
+        <div class="section">
+            <div class="section-title">Performance Logs</div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Trace ID</th>
+                            <th>Service</th>
+                            <th>Status</th>
+                            <th>CPU</th>
+                            <th>Memory</th>
+                            <th>Response</th>
+                            <th>Log Summary</th>
+                        </tr>
+                    </thead>
+                    <tbody id="performance-body">
+                        <!-- Performance rows will be generated here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Embedded mock data - no external file dependencies
+        const mockPerformanceData = [
+            {"user_id": "u431", "trace_id": "c94d6825-3754-44de-8a42-fc2d860f496f", "service_name": "gateway-service", "metric": [{"name": "cpu_usage", "value": 65, "unit": "%"}, {"name": "memory_usage", "value": 61, "unit": "%"}, {"name": "response_time", "value": 115, "unit": "ms"}], "metric_summary": "System resources are high", "log": [{"timestamp": "2026-06-04T16:32:34Z", "level": "INFO", "message": "request processed"}, {"timestamp": "2026-06-04T16:33:04Z", "level": "WARN", "message": "high latency warning"}], "log_summary": "Service running normally", "status": "warning", "total_tasks": 287, "normal_tasks": 159, "abnormal_tasks": 7, "blocked_tasks": 9, "warning_tasks": 12},
+            {"user_id": "u123", "trace_id": "c94d6825-3754-44de-8a42-fc2d860f496f", "service_name": "auth-service", "metric": [{"name": "cpu_usage", "value": 45, "unit": "%"}, {"name": "memory_usage", "value": 52, "unit": "%"}, {"name": "response_time", "value": 45, "unit": "ms"}], "metric_summary": "System resources normal", "log": [{"timestamp": "2026-06-04T16:32:35Z", "level": "INFO", "message": "authentication successful"}], "log_summary": "Service running normally", "status": "healthy", "total_tasks": 156, "normal_tasks": 145, "abnormal_tasks": 3, "blocked_tasks": 2, "warning_tasks": 6},
+            {"user_id": "u456", "trace_id": "c94d6825-3754-44de-8a42-fc2d860f496f", "service_name": "user-service", "metric": [{"name": "cpu_usage", "value": 85, "unit": "%"}, {"name": "memory_usage", "value": 88, "unit": "%"}, {"name": "response_time", "value": 180, "unit": "ms"}], "metric_summary": "System resources critically high, service may be blocked", "log": [{"timestamp": "2026-06-04T16:32:36Z", "level": "ERROR", "message": "database connection failed"}, {"timestamp": "2026-06-04T16:32:37Z", "level": "ERROR", "message": "request timeout"}], "log_summary": "Service has 2 errors in the last minute", "status": "critical", "total_tasks": 312, "normal_tasks": 89, "abnormal_tasks": 45, "blocked_tasks": 12, "warning_tasks": 23},
+            {"user_id": "u789", "trace_id": "c94d6825-3754-44de-8a42-fc2d860f496f", "service_name": "order-service", "metric": [{"name": "cpu_usage", "value": 55, "unit": "%"}, {"name": "memory_usage", "value": 62, "unit": "%"}, {"name": "response_time", "value": 78, "unit": "ms"}], "metric_summary": "System resources normal", "log": [{"timestamp": "2026-06-04T16:32:38Z", "level": "INFO", "message": "order created successfully"}], "log_summary": "Service running normally", "status": "healthy", "total_tasks": 203, "normal_tasks": 189, "abnormal_tasks": 5, "blocked_tasks": 1, "warning_tasks": 8},
+            {"user_id": "u036", "trace_id": "c94d6825-3754-44de-8a42-fc2d860f496f", "service_name": "pay-service", "metric": [{"name": "cpu_usage", "value": 72, "unit": "%"}, {"name": "memory_usage", "value": 75, "unit": "%"}, {"name": "response_time", "value": 125, "unit": "ms"}], "metric_summary": "System resources high", "log": [{"timestamp": "2026-06-04T16:32:39Z", "level": "WARN", "message": "third-party payment API slow"}, {"timestamp": "2026-06-04T16:32:40Z", "level": "WARN", "message": "retry triggered"}], "log_summary": "Service has 2 warnings in the last minute", "status": "warning", "total_tasks": 167, "normal_tasks": 134, "abnormal_tasks": 12, "blocked_tasks": 3, "warning_tasks": 18},
+            {"user_id": "u170", "trace_id": "c94d6825-3754-44de-8a42-fc2d860f496f", "service_name": "goods-service", "metric": [{"name": "cpu_usage", "value": 42, "unit": "%"}, {"name": "memory_usage", "value": 48, "unit": "%"}, {"name": "response_time", "value": 52, "unit": "ms"}], "metric_summary": "System resources normal", "log": [{"timestamp": "2026-06-04T16:32:41Z", "level": "INFO", "message": "inventory check completed"}], "log_summary": "Service running normally", "status": "healthy", "total_tasks": 145, "normal_tasks": 138, "abnormal_tasks": 2, "blocked_tasks": 0, "warning_tasks": 5},
+            {"user_id": "u508", "trace_id": "c94d6825-3754-44de-8a42-fc2d860f496f", "service_name": "cart-service", "metric": [{"name": "cpu_usage", "value": 38, "unit": "%"}, {"name": "memory_usage", "value": 44, "unit": "%"}, {"name": "response_time", "value": 35, "unit": "ms"}], "metric_summary": "System resources normal", "log": [{"timestamp": "2026-06-04T16:32:42Z", "level": "INFO", "message": "cart updated"}], "log_summary": "Service running normally", "status": "healthy", "total_tasks": 98, "normal_tasks": 92, "abnormal_tasks": 1, "blocked_tasks": 0, "warning_tasks": 5},
+            {"user_id": "u607", "trace_id": "c94d6825-3754-44de-8a42-fc2d860f496f", "service_name": "notify-service", "metric": [{"name": "cpu_usage", "value": 58, "unit": "%"}, {"name": "memory_usage", "value": 55, "unit": "%"}, {"name": "response_time", "value": 68, "unit": "ms"}], "metric_summary": "System resources normal", "log": [{"timestamp": "2026-06-04T16:32:43Z", "level": "INFO", "message": "notification sent"}], "log_summary": "Service running normally", "status": "healthy", "total_tasks": 87, "normal_tasks": 82, "abnormal_tasks": 2, "blocked_tasks": 0, "warning_tasks": 3}
+        ];
+
+        const mockServiceStatus = {
+            "services": [
+                {"service_name": "gateway-service", "status": "warning", "status_label": "Warning", "cpu_usage_percent": 65, "memory_usage_percent": 61, "response_time_ms": 115, "total_tasks": 287, "normal_tasks": 159, "abnormal_tasks": 7, "blocked_tasks": 9, "warning_tasks": 12},
+                {"service_name": "auth-service", "status": "healthy", "status_label": "Healthy", "cpu_usage_percent": 45, "memory_usage_percent": 52, "response_time_ms": 45, "total_tasks": 156, "normal_tasks": 145, "abnormal_tasks": 3, "blocked_tasks": 2, "warning_tasks": 6},
+                {"service_name": "user-service", "status": "critical", "status_label": "Critical", "cpu_usage_percent": 85, "memory_usage_percent": 88, "response_time_ms": 180, "total_tasks": 312, "normal_tasks": 89, "abnormal_tasks": 45, "blocked_tasks": 12, "warning_tasks": 23},
+                {"service_name": "order-service", "status": "healthy", "status_label": "Healthy", "cpu_usage_percent": 55, "memory_usage_percent": 62, "response_time_ms": 78, "total_tasks": 203, "normal_tasks": 189, "abnormal_tasks": 5, "blocked_tasks": 1, "warning_tasks": 8},
+                {"service_name": "pay-service", "status": "warning", "status_label": "Warning", "cpu_usage_percent": 72, "memory_usage_percent": 75, "response_time_ms": 125, "total_tasks": 167, "normal_tasks": 134, "abnormal_tasks": 12, "blocked_tasks": 3, "warning_tasks": 18},
+                {"service_name": "goods-service", "status": "healthy", "status_label": "Healthy", "cpu_usage_percent": 42, "memory_usage_percent": 48, "response_time_ms": 52, "total_tasks": 145, "normal_tasks": 138, "abnormal_tasks": 2, "blocked_tasks": 0, "warning_tasks": 5},
+                {"service_name": "cart-service", "status": "healthy", "status_label": "Healthy", "cpu_usage_percent": 38, "memory_usage_percent": 44, "response_time_ms": 35, "total_tasks": 98, "normal_tasks": 92, "abnormal_tasks": 1, "blocked_tasks": 0, "warning_tasks": 5},
+                {"service_name": "notify-service", "status": "healthy", "status_label": "Healthy", "cpu_usage_percent": 58, "memory_usage_percent": 55, "response_time_ms": 68, "total_tasks": 87, "normal_tasks": 82, "abnormal_tasks": 2, "blocked_tasks": 0, "warning_tasks": 3}
+            ],
+            "summary": {"total_services": 8, "critical_count": 1, "warning_count": 2, "healthy_count": 5}
+        };
+
+        const mockAiAnalysis = [
+            {"service_name": "order-service", "risk_level": "High", "description": "Database connection timeout, multiple retries failed"},
+            {"service_name": "pay-service", "risk_level": "High", "description": "Third-party payment API response slow, retry triggered"},
+            {"service_name": "user-service", "risk_level": "Medium", "description": "Memory usage above 85% threshold, potential memory leak"}
+        ];
+
+        // Initialize dashboard
+        function init() {
+            // Update summary counts
+            document.getElementById("critical-count").textContent = mockServiceStatus.summary.critical_count;
+            document.getElementById("warning-count").textContent = mockServiceStatus.summary.warning_count;
+            document.getElementById("healthy-count").textContent = mockServiceStatus.summary.healthy_count;
+
+            // Render service flow
+            renderServiceFlow();
+            
+            // Render AI analysis
+            renderAiAnalysis();
+            
+            // Render performance table
+            renderPerformanceTable();
+        }
+
+        function renderServiceFlow() {
+            const container = document.getElementById("service-flow");
+            mockServiceStatus.services.forEach(service => {
+                const node = document.createElement("div");
+                node.className = "service-node";
+                node.innerHTML = `
+                    <div class="service-name">${service.service_name}</div>
+                    <div class="status-badge ${service.status}">${service.status_label}</div>
+                    <div style="margin-top: 8px; font-size: 12px; color: #888;">
+                        CPU: ${service.cpu_usage_percent}% | Mem: ${service.memory_usage_percent}%
+                    </div>
+                    <div style="font-size: 11px; color: #666;">
+                        ${service.normal_tasks}/${service.total_tasks} tasks
+                    </div>
+                `;
+                container.appendChild(node);
+            });
+        }
+
+        function renderAiAnalysis() {
+            const list = document.getElementById("analysis-list");
+            mockAiAnalysis.forEach(item => {
+                const li = document.createElement("li");
+                li.className = "analysis-item";
+                li.innerHTML = `
+                    <span><strong>${item.service_name}</strong>: ${item.description}</span>
+                    <span class="risk-${item.risk_level.toLowerCase()}">${item.risk_level}</span>
+                `;
+                list.appendChild(li);
+            });
+        }
+
+        function renderPerformanceTable() {
+            const tbody = document.getElementById("performance-body");
+            mockPerformanceData.forEach(item => {
+                const cpu = item.metric.find(m => m.name === 'cpu_usage')?.value || 0;
+                const memory = item.metric.find(m => m.name === 'memory_usage')?.value || 0;
+                const response = item.metric.find(m => m.name === 'response_time')?.value || 0;
+                const timestamp = item.log && item.log[0] ? item.log[0].timestamp : '';
+                
+                const row = document.createElement("tr");
+                row.innerHTML = `
+                    <td>${timestamp}</td>
+                    <td>${item.trace_id.slice(0, 12)}...</td>
+                    <td>${item.service_name}</td>
+                    <td><span class="status-indicator ${item.status}"></span></td>
+                    <td>${cpu}%</td>
+                    <td>${memory}%</td>
+                    <td>${response}ms</td>
+                    <td style="max-width: 200px;">${item.log_summary}</td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // Run on page load
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Log Analysis Platform</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Microsoft YaHei, monospace; }
+        body { background: #1e1e2e; color: #fff; }
+        .container { display: flex; flex-direction: column; min-height: 100vh; }
+        
+        /* Log Statistics Section */
+        .stats-section {
+            background: #181825;
+            padding: 16px;
+            border-bottom: 1px solid #474760;
+        }
+        .stats-header {
+            margin-bottom: 16px;
+        }
+        .stats-title {
+            font-size: 20px;
+            color: #79c0ff;
+            margin-bottom: 8px;
+        }
+        .stats-subtitle {
+            font-size: 13px;
+            color: #888;
+        }
+        .charts-row {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+        .charts-row .chart-container {
+            flex: 1;
+            margin-bottom: 0;
+        }
+        
+        /* Service Flow Visualization */
+        .service-flow-section {
+            background: #181825;
+            padding: 16px;
+            border-bottom: 1px solid #474760;
+        }
+        .flow-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        .flow-title {
+            font-size: 16px;
+            color: #79c0ff;
+        }
+        .flow-status-summary {
+            display: flex;
+            gap: 16px;
+        }
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .status-badge.critical { background: #ff4757; color: white; }
+        .status-badge.warning { background: #ffa502; color: #1e1e2e; }
+        .status-badge.healthy { background: #2ed573; color: #1e1e2e; }
+        
+        .flow-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px;
+            background: #2d2d3f;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+        .flow-node {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 8px 16px;
+            background: #373750;
+            border-radius: 8px;
+            border: 2px solid #474760;
+            min-width: 120px;
+            transition: all 0.3s;
+        }
+        .flow-node.critical { border-color: #ff4757; background: #3f2d3d; }
+        .flow-node.warning { border-color: #ffa502; background: #4a3d2d; }
+        .flow-node.healthy { border-color: #2ed573; background: #2d3f34; }
+        .flow-node:hover { transform: translateY(-3px); cursor: pointer; }
+        .node-name {
+            font-size: 12px;
+            color: #e0e0e0;
+            margin-bottom: 4px;
+        }
+        .node-status {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #888;
+        }
+        .node-status.critical { background: #ff4757; box-shadow: 0 0 8px #ff4757; }
+        .node-status.warning { background: #ffa502; box-shadow: 0 0 8px #ffa502; }
+        .node-status.healthy { background: #2ed573; box-shadow: 0 0 8px #2ed573; }
+        .flow-arrow {
+            font-size: 20px;
+            color: #79c0ff;
+            opacity: 0.6;
+        }
+        
+        /* Tooltip for flow nodes */
+        .node-tooltip {
+            position: absolute;
+            background: #2d2d3f;
+            border: 1px solid #474760;
+            border-radius: 8px;
+            padding: 12px;
+            min-width: 200px;
+            z-index: 1000;
+            display: none;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+        .node-tooltip.active {
+            display: block;
+        }
+        .tooltip-header {
+            font-size: 13px;
+            font-weight: bold;
+            color: #79c0ff;
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #474760;
+        }
+        .tooltip-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 4px 0;
+            font-size: 12px;
+        }
+        .tooltip-label {
+            color: #888;
+        }
+        .tooltip-value {
+            color: #fff;
+            font-weight: bold;
+        }
+        .tooltip-value.normal { color: #2ed573; }
+        .tooltip-value.warning { color: #ffa502; }
+        .tooltip-value.abnormal { color: #ff6384; }
+        .tooltip-value.blocked { color: #ff4757; }
+        .tooltip-divider {
+            height: 1px;
+            background: #474760;
+            margin: 8px 0;
+        }
+        .tooltip-summary {
+            font-size: 11px;
+            color: #888;
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid #474760;
+        }
+        
+        /* AI Analysis Section */
+        .ai-analysis-section {
+            background: #181825;
+            padding: 16px;
+            border-bottom: 1px solid #474760;
+        }
+        .ai-header {
+            margin-bottom: 16px;
+        }
+        .ai-title {
+            font-size: 20px;
+            color: #79c0ff;
+        }
+        
+        /* Statistics Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .stat-card {
+            background: #2d2d3f;
+            border-radius: 8px;
+            padding: 16px;
+            border-left: 4px solid #79c0ff;
+        }
+        .stat-card.error { border-left-color: #ff6384; }
+        .stat-card.warn { border-left-color: #ff9f40; }
+        .stat-card.info { border-left-color: #4bc0c0; }
+        .stat-card.debug { border-left-color: #9966ff; }
+        .stat-value {
+            font-size: 28px;
+            font-weight: bold;
+            color: #fff;
+        }
+        .stat-label {
+            font-size: 12px;
+            color: #888;
+            margin-top: 4px;
+        }
+        
+        /* Chart Container */
+        .chart-container {
+            background: #2d2d3f;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+        .chart-title {
+            font-size: 14px;
+            color: #aaa;
+            margin-bottom: 12px;
+        }
+        .chart-bars {
+            display: flex;
+            align-items: flex-end;
+            height: 150px;
+            gap: 12px;
+        }
+        .chart-bar {
+            flex: 1;
+            border-radius: 4px 4px 0 0;
+            position: relative;
+            transition: height 0.3s;
+        }
+        .chart-bar:hover { opacity: 0.8; }
+        .chart-bar.error-bar { background: #ff6384; }
+        .chart-bar.warn-bar { background: #ff9f40; }
+        .chart-bar.info-bar { background: #4bc0c0; }
+        .chart-bar.debug-bar { background: #9966ff; }
+        .chart-bar-label {
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 10px;
+            color: #888;
+        }
+        .chart-bar-value {
+            position: absolute;
+            top: -24px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 11px;
+            color: #fff;
+            background: rgba(0,0,0,0.5);
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+        
+        /* Pie Chart */
+        .pie-chart {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            position: relative;
+            margin: 0 auto;
+            background: conic-gradient(
+                #ff6384 0deg 72deg,
+                #ff9f40 72deg 144deg,
+                #4bc0c0 144deg 252deg,
+                #9966ff 252deg 360deg
+            );
+        }
+        .pie-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            background: #2d2d3f;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .pie-total { font-size: 20px; font-weight: bold; color: #fff; }
+        .pie-label { font-size: 10px; color: #888; }
+        .pie-legend {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 16px;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+        }
+        .legend-color { width: 12px; height: 12px; border-radius: 3px; }
+        
+        /* Service List */
+        .service-list {
+            background: #2d2d3f;
+            border-radius: 8px;
+            padding: 12px;
+        }
+        .service-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px;
+            border-radius: 4px;
+            margin-bottom: 4px;
+            background: #373750;
+        }
+        .service-name { font-size: 13px; }
+        .service-count { font-size: 12px; color: #79c0ff; }
+        
+        /* Right: Trace ID Search */
+        .right {
+            width: 50%;
+            padding: 24px;
+            overflow-y: auto;
+            background: #1e1e2e;
+        }
+        .search-section {
+            background: #2d2d3f;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+        .search-title {
+            font-size: 20px;
+            color: #79c0ff;
+            margin-bottom: 16px;
+        }
+        .search-box {
+            display: flex;
+            gap: 10px;
+        }
+        .search-input {
+            flex: 1;
+            padding: 10px 14px;
+            border: 1px solid #474760;
+            border-radius: 8px;
+            background: #373750;
+            color: #fff;
+            font-size: 14px;
+        }
+        .search-input:focus { outline: none; border-color: #79c0ff; }
+        .search-btn {
+            padding: 10px 20px;
+            background: #79c0ff;
+            color: #1e1e2e;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .search-btn:hover { background: #89d0ff; }
+        .quick-traces {
+            margin-top: 16px;
+        }
+        .quick-traces-title {
+            font-size: 13px;
+            color: #888;
+            margin-bottom: 8px;
+        }
+        .trace-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .trace-tag {
+            padding: 6px 12px;
+            background: #373750;
+            border-radius: 20px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .trace-tag:hover {
+            background: #474760;
+            transform: translateY(-1px);
+        }
+        
+        /* Analysis Results */
+        .result-section {
+            background: #2d2d3f;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+            display: none;
+        }
+        .result-section.active { display: block; }
+        
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #474760;
+        }
+        .result-title { font-size: 18px; color: #79c0ff; }
+        .result-trace-id {
+            font-family: monospace;
+            font-size: 12px;
+            color: #888;
+            word-break: break-all;
+        }
+        
+        .result-stats {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+        .result-stat {
+            background: #373750;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            min-width: 80px;
+        }
+        .result-stat-value { font-size: 18px; font-weight: bold; color: #fff; }
+        .result-stat-label { font-size: 11px; color: #888; margin-top: 4px; }
+        
+        .analysis-summary {
+            background: #373750;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-size: 14px;
+            color: #e0e0e0;
+        }
+        .analysis-summary.success { border-left: 4px solid #4bc0c0; }
+        .analysis-summary.warning { border-left: 4px solid #ff9f40; }
+        .analysis-summary.error { border-left: 4px solid #ff6384; }
+        
+        .issues-section, .suggestions-section, .logs-section {
+            margin-bottom: 16px;
+        }
+        .section-title {
+            font-size: 14px;
+            color: #aaa;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .issue-item {
+            background: #3f2d3d;
+            border-left: 3px solid #ff6384;
+            padding: 10px 12px;
+            border-radius: 0 6px 6px 0;
+            margin-bottom: 8px;
+        }
+        .issue-service { font-size: 12px; color: #ff6384; margin-bottom: 4px; }
+        .issue-time { font-size: 11px; color: #888; margin-bottom: 4px; }
+        .issue-message { font-size: 13px; color: #e0e0e0; }
+        
+        .suggestion-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            padding: 8px 12px;
+            background: #373750;
+            border-radius: 6px;
+            margin-bottom: 6px;
+        }
+        .suggestion-icon { color: #79c0ff; font-size: 14px; }
+        .suggestion-text { font-size: 13px; color: #e0e0e0; }
+        
+        .log-item {
+            padding: 10px;
+            background: #373750;
+            border-radius: 6px;
+            margin-bottom: 6px;
+            font-size: 12px;
+            border-left: 3px solid #4bc0c0;
+        }
+        .log-item.error { border-left-color: #ff6384; }
+        .log-item.warn { border-left-color: #ff9f40; }
+        .log-item.debug { border-left-color: #9966ff; }
+        .log-time { color: #888; font-size: 10px; margin-bottom: 4px; }
+        .log-content { color: #e0e0e0; word-break: break-all; }
+        .log-meta {
+            display: flex;
+            gap: 10px;
+            margin-top: 4px;
+            font-size: 10px;
+            color: #666;
+        }
+        
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+        .empty-icon { font-size: 48px; margin-bottom: 16px; }
+        .empty-title { font-size: 16px; margin-bottom: 8px; }
+        .empty-desc { font-size: 13px; }
+        
+        /* Bottom: Performance Logs */
+        .performance-section {
+            background: #181825;
+            padding: 16px;
+            border-top: 1px solid #474760;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .performance-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        .performance-title {
+            font-size: 16px;
+            color: #79c0ff;
+        }
+        .performance-filter {
+            display: flex;
+            gap: 8px;
+        }
+        .filter-btn {
+            padding: 4px 12px;
+            background: #373750;
+            border: none;
+            border-radius: 4px;
+            color: #888;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .filter-btn.active {
+            background: #79c0ff;
+            color: #1e1e2e;
+        }
+        .filter-btn:hover { background: #474760; }
+        
+        .performance-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+        .performance-table th,
+        .performance-table td {
+            padding: 8px 12px;
+            text-align: left;
+            border-bottom: 1px solid #373750;
+        }
+        .performance-table th {
+            color: #888;
+            font-weight: bold;
+        }
+        .performance-table tr:hover {
+            background: #2d2d3f;
+        }
+        .status-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        .status-indicator.critical { background: #ff4757; }
+        .status-indicator.warning { background: #ffa502; }
+        .status-indicator.healthy { background: #2ed573; }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #181825; }
+        ::-webkit-scrollbar-thumb { background: #474760; border-radius: 3px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Service Flow Visualization -->
+        <div class="service-flow-section">
+            <div class="flow-header">
+                <div class="flow-title">🔄 Service Flow Status</div>
+                <div class="flow-status-summary" id="flow-status-summary"></div>
+            </div>
+            <div class="flow-container" id="flow-container"></div>
+        </div>
+        
+        <!-- Log Statistics Dashboard -->
+        <div class="stats-section">
+            <div class="stats-header">
+                <div class="stats-title">📊 Log Statistics Dashboard</div>
+                <div class="stats-subtitle">Real-time Monitoring Microservice Logs</div>
+            </div>
+            <!-- Statistics Cards -->
+            <div class="stats-grid">
+                <div class="stat-card error">
+                    <div class="stat-value" id="stat-error">0</div>
+                    <div class="stat-label">Error</div>
+                </div>
+                <div class="stat-card warn">
+                    <div class="stat-value" id="stat-warn">0</div>
+                    <div class="stat-label">Warn</div>
+                </div>
+                <div class="stat-card info">
+                    <div class="stat-value" id="stat-info">0</div>
+                    <div class="stat-label">Info</div>
+                </div>
+                <div class="stat-card debug">
+                    <div class="stat-value" id="stat-debug">0</div>
+                    <div class="stat-label">Debug</div>
+                </div>
+            </div>
+            <!-- Charts -->
+            <div class="charts-row">
+                <div class="chart-container">
+                    <div class="chart-title">📈 Log Level Distribution</div>
+                    <div class="chart-bars">
+                        <div class="chart-bar error-bar" id="bar-error">
+                            <div class="chart-bar-value" id="bar-error-val">0</div>
+                            <div class="chart-bar-label">Error</div>
+                        </div>
+                        <div class="chart-bar warn-bar" id="bar-warn">
+                            <div class="chart-bar-value" id="bar-warn-val">0</div>
+                            <div class="chart-bar-label">Warn</div>
+                        </div>
+                        <div class="chart-bar info-bar" id="bar-info">
+                            <div class="chart-bar-value" id="bar-info-val">0</div>
+                            <div class="chart-bar-label">Info</div>
+                        </div>
+                        <div class="chart-bar debug-bar" id="bar-debug">
+                            <div class="chart-bar-value" id="bar-debug-val">0</div>
+                            <div class="chart-bar-label">Debug</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <div class="chart-title">🥧 Log Level Proportion</div>
+                    <div class="pie-chart">
+                        <div class="pie-center">
+                            <div class="pie-total" id="pie-total">0</div>
+                            <div class="pie-label">Total Logs</div>
+                        </div>
+                    </div>
+                    <div class="pie-legend">
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #ff6384;"></div>
+                            <span>Error</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #ff9f40;"></div>
+                            <span>Warn</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #4bc0c0;"></div>
+                            <span>Info</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #9966ff;"></div>
+                            <span>Debug</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Service List -->
+            <div class="service-list">
+                <div class="chart-title">🏢 Service Log Count</div>
+                <div id="service-list"></div>
+            </div>
+        </div>
+        
+        <!-- AI Analysis Section -->
+        <div class="ai-analysis-section">
+            <div class="ai-header">
+                <div class="ai-title">🤖 AI Log Analysis</div>
+            </div>
+            <!-- Trace ID Search -->
+            <div class="search-section">
+                <div class="search-title">🔍 Trace ID Search</div>
+                <div class="search-box">
+                    <input type="text" class="search-input" id="trace-input" placeholder="Enter trace_id to search...">
+                    <button class="search-btn" onclick="searchTrace()">Search</button>
+                </div>
+                <div class="quick-traces">
+                    <div class="quick-traces-title">Quick Select:</div>
+                    <div class="trace-tags" id="trace-tags"></div>
+                </div>
+            </div>
+            
+            <!-- Analysis Results -->
+            <div class="result-section" id="result-section">
+                <div class="result-header">
+                    <div>
+                        <div class="result-title">📋 Full Trace Analysis</div>
+                        <div class="result-trace-id" id="result-trace-id"></div>
+                    </div>
+                </div>
+                
+                <div class="result-stats">
+                    <div class="result-stat">
+                        <div class="result-stat-value" id="stat-total">0</div>
+                        <div class="result-stat-label">Log Count</div>
+                    </div>
+                    <div class="result-stat">
+                        <div class="result-stat-value" id="stat-services">0</div>
+                        <div class="result-stat-label">Services</div>
+                    </div>
+                    <div class="result-stat">
+                        <div class="result-stat-value" id="stat-duration">-</div>
+                        <div class="result-stat-label">Duration</div>
+                    </div>
+                    <div class="result-stat">
+                        <div class="result-stat-value" id="stat-errors">0</div>
+                        <div class="result-stat-label">Errors</div>
+                    </div>
+                </div>
+                
+                <div class="analysis-summary" id="analysis-summary">
+                    <span id="analysis-text"></span>
+                </div>
+                
+                <div class="issues-section" id="issues-section">
+                    <div class="section-title">⚠️ Issues Found</div>
+                    <div id="issues-list"></div>
+                </div>
+                
+                <div class="suggestions-section">
+                    <div class="section-title">💡 Suggestions</div>
+                    <div id="suggestions-list"></div>
+                </div>
+                
+                <div class="logs-section">
+                    <div class="section-title">📝 Trace Log Details</div>
+                    <div id="trace-logs"></div>
+                </div>
+            </div>
+            
+            <!-- Empty State -->
+            <div class="empty-state" id="empty-state">
+                <div class="empty-icon">🔎</div>
+                <div class="empty-title">Search trace_id for Full Trace Analysis</div>
+                <div class="empty-desc">Enter trace_id or select from below</div>
+            </div>
+        </div>
+        
+        <!-- Bottom: Performance Logs -->
+        <div class="performance-section">
+            <div class="performance-header">
+                <div class="performance-title">📊 Performance Logs</div>
+                <div class="performance-filter">
+                    <button class="filter-btn active" onclick="filterPerformance('all')">All</button>
+                    <button class="filter-btn" onclick="filterPerformance('critical')">Critical</button>
+                    <button class="filter-btn" onclick="filterPerformance('warning')">Warning</button>
+                    <button class="filter-btn" onclick="filterPerformance('healthy')">Healthy</button>
+                </div>
+            </div>
+            <table class="performance-table" id="performance-table">
+                <thead>
+                    <tr>
+                        <th>Timestamp</th>
+                        <th>Trace ID</th>
+                        <th>Service</th>
+                        <th>Status</th>
+                        <th>CPU</th>
+                        <th>Memory</th>
+                        <th>Response Time</th>
+                        <th>Log Summary</th>
+                        <th>Metric Summary</th>
+                    </tr>
+                </thead>
+                <tbody id="performance-body"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        let performanceData = [];
+        let currentFilter = 'all';
+        
+        // Configuration: set to 'api' to use API, 'json' to load directly from JSON files
+        const DATA_SOURCE = 'json'; // 'api' or 'json'
+        
+        // Load statistics
+        async function loadStats() {
+            try {
+                let data;
+                if (DATA_SOURCE === 'api') {
+                    const response = await fetch("/api/ai-log-analysis");
+                    data = await response.json();
+                } else if (DATA_SOURCE === 'json') {
+                    // Load directly from JSON files
+                    const [logsRes, aiRes] = await Promise.all([
+                        fetch("simulated_microservice_logs.json"),
+                        fetch("ai_log_analysis_results.json")
+                    ]);
+                    const logs = await logsRes.json();
+                    const aiResults = await aiRes.json();
+                    
+                    const levelCnt = {};
+                    logs.forEach(log => {
+                        const level = log.log_level || 'Info';
+                        levelCnt[level] = (levelCnt[level] || 0) + 1;
+                    });
+                    
+                    data = {
+                        "level_statistics": {
+                            "Error": levelCnt.Error || 0,
+                            "Warn": levelCnt.Warn || 0,
+                            "Info": levelCnt.Info || 0,
+                            "Debug": levelCnt.Debug || 0
+                        },
+                        "ai_analysis_list": aiResults
+                    };
+                } else {
+                    // Use mock data
+                    const stats = { Error: 3, Warn: 4, Info: 5, Debug: 0 };
+                    data = {
+                        "level_statistics": stats,
+                        "ai_analysis_list": [
+                            {"service_name": "order-service", "risk_level": "High", "description": "Database connection timeout"},
+                            {"service_name": "pay-service", "risk_level": "High", "description": "Third-party payment API error"},
+                            {"service_name": "user-service", "risk_level": "Medium", "description": "Memory usage above threshold"}
+                        ]
+                    };
+                }
+                
+                const stats = data.level_statistics;
+                document.getElementById("stat-error").innerText = stats.Error;
+                document.getElementById("stat-warn").innerText = stats.Warn;
+                document.getElementById("stat-info").innerText = stats.Info;
+                document.getElementById("stat-debug").innerText = stats.Debug;
+                
+                // Update bar chart
+                const maxVal = Math.max(stats.Error, stats.Warn, stats.Info, stats.Debug);
+                const updateBar = (id, val) => {
+                    const height = maxVal > 0 ? (val / maxVal) * 100 : 0;
+                    document.getElementById(id).style.height = `${height}%`;
+                    document.getElementById(`${id}-val`).innerText = val;
+                };
+                updateBar("bar-error", stats.Error);
+                updateBar("bar-warn", stats.Warn);
+                updateBar("bar-info", stats.Info);
+                updateBar("bar-debug", stats.Debug);
+                
+                // Update pie chart total
+                document.getElementById("pie-total").innerText = 
+                    stats.Error + stats.Warn + stats.Info + stats.Debug;
+                
+                // Load service statistics
+                await loadServiceStats();
+            } catch (error) {
+                console.error("Failed to load statistics:", error);
+            }
+        }
+        
+        // Load service statistics
+        async function loadServiceStats() {
+            try {
+                let logs;
+                if (DATA_SOURCE === 'api') {
+                    const response = await fetch("/api/logs?limit=1000");
+                    logs = await response.json();
+                } else if (DATA_SOURCE === 'json') {
+                    const response = await fetch("simulated_microservice_logs.json");
+                    logs = await response.json();
+                } else {
+                    logs = mockLogs;
+                }
+                
+                const serviceCounts = {};
+                logs.forEach(log => {
+                    serviceCounts[log.service_name] = (serviceCounts[log.service_name] || 0) + 1;
+                });
+                
+                const sortedServices = Object.entries(serviceCounts)
+                    .sort((a, b) => b[1] - a[1]);
+                
+                const list = document.getElementById("service-list");
+                list.innerHTML = "";
+                sortedServices.forEach(([name, count]) => {
+                    const div = document.createElement("div");
+                    div.className = "service-item";
+                    div.innerHTML = `
+                        <span class="service-name">${name}</span>
+                        <span class="service-count">${count}</span>
+                    `;
+                    list.appendChild(div);
+                });
+            } catch (error) {
+                console.error("Failed to load service statistics:", error);
+            }
+        }
+        
+        // Load trace IDs
+        async function loadTraceIds() {
+            try {
+                let traces;
+                if (DATA_SOURCE === 'api') {
+                    const response = await fetch("/api/trace-ids?limit=10");
+                    traces = await response.json();
+                } else if (DATA_SOURCE === 'json') {
+                    const response = await fetch("simulated_microservice_logs.json");
+                    const logs = await response.json();
+                    const traceCounts = {};
+                    logs.forEach(log => {
+                        if (log.trace_id) {
+                            traceCounts[log.trace_id] = (traceCounts[log.trace_id] || 0) + 1;
+                        }
+                    });
+                    const sorted = Object.entries(traceCounts).sort((a, b) => b[1] - a[1]);
+                    traces = sorted.slice(0, 10).map(([trace_id, count]) => ({ trace_id, count }));
+                } else {
+                    traces = mockTraceIds;
+                }
+                
+                const tags = document.getElementById("trace-tags");
+                tags.innerHTML = "";
+                traces.forEach(trace => {
+                    const span = document.createElement("span");
+                    span.className = "trace-tag";
+                    span.innerText = `${trace.trace_id.slice(0, 8)}... (${trace.count})`;
+                    span.onclick = () => searchByTraceId(trace.trace_id);
+                    tags.appendChild(span);
+                });
+            } catch (error) {
+                console.error("Failed to load trace IDs:", error);
+            }
+        }
+        
+        // Store service data for tooltip
+        let serviceDataCache = {};
+        
+        // Load service flow
+        async function loadServiceFlow() {
+            try {
+                let data;
+                if (DATA_SOURCE === 'api') {
+                    const response = await fetch("/api/service-status");
+                    data = await response.json();
+                } else if (DATA_SOURCE === 'json') {
+                    const [perfRes, aiRes] = await Promise.all([
+                        fetch("performance_logs.json"),
+                        fetch("ai_log_analysis_results.json")
+                    ]);
+                    const logs = await perfRes.json();
+                    const aiResults = await aiRes.json();
+                    
+                    const latestData = {};
+                    logs.forEach(log => {
+                        const service = log.service_name;
+                        const currentTime = log.log && log.log[0] ? log.log[0].timestamp : '';
+                        if (!latestData[service] || currentTime > (latestData[service].log && latestData[service].log[0] ? latestData[service].log[0].timestamp : '')) {
+                            latestData[service] = log;
+                        }
+                    });
+                    
+                    const servicesStatus = [];
+                    Object.entries(latestData).forEach(([service, logData]) => {
+                        let cpu = 0, memory = 0, responseTime = 0;
+                        logData.metric?.forEach(m => {
+                            if (m.name === 'cpu_usage') cpu = m.value;
+                            if (m.name === 'memory_usage') memory = m.value;
+                            if (m.name === 'response_time') responseTime = m.value;
+                        });
+                        
+                        const status = logData.status || 'healthy';
+                        const statusConfig = {
+                            critical: { label: 'Critical', color: '#ff4757' },
+                            warning: { label: 'Warning', color: '#ffa502' },
+                            healthy: { label: 'Healthy', color: '#2ed573' }
+                        };
+                        
+                        servicesStatus.push({
+                            service_name: service,
+                            status,
+                            status_label: statusConfig[status].label,
+                            status_color: statusConfig[status].color,
+                            response_time_ms: responseTime,
+                            cpu_usage_percent: cpu,
+                            memory_usage_percent: memory,
+                            metric_summary: logData.metric_summary || '',
+                            log_summary: logData.log_summary || '',
+                            total_tasks: logData.total_tasks || 0,
+                            normal_tasks: logData.normal_tasks || 0,
+                            abnormal_tasks: logData.abnormal_tasks || 0,
+                            blocked_tasks: logData.blocked_tasks || 0,
+                            warning_tasks: logData.warning_tasks || 0
+                        });
+                    });
+                    
+                    servicesStatus.sort((a, b) => {
+                        const order = { critical: 0, warning: 1, healthy: 2 };
+                        return order[a.status] - order[b.status];
+                    });
+                    
+                    data = {
+                        services: servicesStatus,
+                        summary: {
+                            total_services: servicesStatus.length,
+                            critical_count: servicesStatus.filter(s => s.status === 'critical').length,
+                            warning_count: servicesStatus.filter(s => s.status === 'warning').length,
+                            healthy_count: servicesStatus.filter(s => s.status === 'healthy').length
+                        }
+                    };
+                } else {
+                    data = mockServiceStatus;
+                }
+                
+                // Cache service data for tooltips
+                data.services.forEach(s => {
+                    serviceDataCache[s.service_name] = s;
+                });
+                
+                // Update status summary
+                const summary = document.getElementById("flow-status-summary");
+                summary.innerHTML = `
+                    <span class="status-badge critical">${data.summary.critical_count} Critical</span>
+                    <span class="status-badge warning">${data.summary.warning_count} Warning</span>
+                    <span class="status-badge healthy">${data.summary.healthy_count} Healthy</span>
+                `;
+                
+                // Update flow visualization
+                const container = document.getElementById("flow-container");
+                container.innerHTML = "";
+                
+                const services = ["gateway-service", "auth-service", "user-service", "order-service", 
+                                 "goods-service", "pay-service", "cart-service", "notify-service"];
+                
+                services.forEach((service, index) => {
+                    // Find service status
+                    const serviceData = data.services.find(s => s.service_name === service);
+                    const status = serviceData ? serviceData.status : "healthy";
+                    
+                    const node = document.createElement("div");
+                    node.className = `flow-node ${status}`;
+                    node.innerHTML = `
+                        <div class="node-name">${service.replace("-service", "")}</div>
+                        <div class="node-status ${status}"></div>
+                    `;
+                    
+                    // Add hover events for tooltip
+                    node.onmouseenter = (e) => showNodeTooltip(e, service);
+                    node.onmouseleave = hideNodeTooltip;
+                    
+                    container.appendChild(node);
+                    
+                    // Add arrow if not last
+                    if (index < services.length - 1) {
+                        const arrow = document.createElement("span");
+                        arrow.className = "flow-arrow";
+                        arrow.innerHTML = "→";
+                        container.appendChild(arrow);
+                    }
+                });
+            } catch (error) {
+                console.error("Failed to load service flow:", error);
+            }
+        }
+        
+        // Show node tooltip
+        function showNodeTooltip(event, serviceName) {
+            const serviceData = serviceDataCache[serviceName];
+            if (!serviceData) return;
+            
+            const tooltip = document.createElement("div");
+            tooltip.className = "node-tooltip active";
+            tooltip.id = "service-tooltip";
+            
+            tooltip.innerHTML = `
+                <div class="tooltip-header">${serviceName.replace("-service", "")}</div>
+                <div class="tooltip-row">
+                    <span class="tooltip-label">Status:</span>
+                    <span class="tooltip-value" style="color: ${serviceData.status_color}">${serviceData.status_label}</span>
+                </div>
+                <div class="tooltip-divider"></div>
+                <div class="tooltip-row">
+                    <span class="tooltip-label">CPU:</span>
+                    <span class="tooltip-value">${serviceData.cpu_usage_percent}%</span>
+                </div>
+                <div class="tooltip-row">
+                    <span class="tooltip-label">Memory:</span>
+                    <span class="tooltip-value">${serviceData.memory_usage_percent}%</span>
+                </div>
+                <div class="tooltip-row">
+                    <span class="tooltip-label">Response:</span>
+                    <span class="tooltip-value">${serviceData.response_time_ms}ms</span>
+                </div>
+                <div class="tooltip-divider"></div>
+                <div style="font-size: 11px; color: #888; margin-bottom: 6px;">Task Statistics:</div>
+                <div class="tooltip-row">
+                    <span class="tooltip-label">Total:</span>
+                    <span class="tooltip-value">${serviceData.total_tasks || 0}</span>
+                </div>
+                <div class="tooltip-row">
+                    <span class="tooltip-label">Normal:</span>
+                    <span class="tooltip-value normal">${serviceData.normal_tasks || 0}</span>
+                </div>
+                <div class="tooltip-row">
+                    <span class="tooltip-label">Warning:</span>
+                    <span class="tooltip-value warning">${serviceData.warning_tasks || 0}</span>
+                </div>
+                <div class="tooltip-row">
+                    <span class="tooltip-label">Abnormal:</span>
+                    <span class="tooltip-value abnormal">${serviceData.abnormal_tasks || 0}</span>
+                </div>
+                <div class="tooltip-row">
+                    <span class="tooltip-label">Blocked:</span>
+                    <span class="tooltip-value blocked">${serviceData.blocked_tasks || 0}</span>
+                </div>
+                <div class="tooltip-summary">${serviceData.metric_summary || serviceData.log_summary || ""}</div>
+            `;
+            
+            const rect = event.target.getBoundingClientRect();
+            tooltip.style.left = `${rect.left + rect.width / 2 - 100}px`;
+            tooltip.style.top = `${rect.bottom + 8}px`;
+            
+            document.body.appendChild(tooltip);
+        }
+        
+        // Hide node tooltip
+        function hideNodeTooltip() {
+            const tooltip = document.getElementById("service-tooltip");
+            if (tooltip) {
+                tooltip.remove();
+            }
+        }
+        
+        // Load performance logs
+        async function loadPerformanceLogs() {
+            try {
+                if (DATA_SOURCE === 'api') {
+                    const response = await fetch("/api/performance?limit=20");
+                    performanceData = await response.json();
+                } else if (DATA_SOURCE === 'json') {
+                    const response = await fetch("performance_logs.json");
+                    performanceData = await response.json();
+                } else {
+                    performanceData = mockPerformanceData;
+                }
+                renderPerformanceTable();
+            } catch (error) {
+                console.error("Failed to load performance logs:", error);
+            }
+        }
+        
+        // Filter performance logs
+        function filterPerformance(filter) {
+            currentFilter = filter;
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            renderPerformanceTable();
+        }
+        
+        // Render performance table
+        function renderPerformanceTable() {
+            const tbody = document.getElementById("performance-body");
+            let filteredData = performanceData;
+            
+            if (currentFilter !== 'all') {
+                filteredData = performanceData.filter(item => item.status === currentFilter);
+            }
+            
+            tbody.innerHTML = filteredData.map(item => {
+                // Extract metrics from new format
+                const cpuUsage = item.metric ? item.metric.find(m => m.name === 'cpu_usage')?.value || 0 : 0;
+                const memoryUsage = item.metric ? item.metric.find(m => m.name === 'memory_usage')?.value || 0 : 0;
+                const responseTime = item.metric ? item.metric.find(m => m.name === 'response_time')?.value || 0 : 0;
+                const timestamp = item.log && item.log.length > 0 ? item.log[0].timestamp : '';
+                const traceId = item.trace_id || '';
+                
+                return `
+                    <tr>
+                        <td>${timestamp}</td>
+                        <td style="max-width: 150px; overflow: hidden; text-overflow: ellipsis;">${traceId}</td>
+                        <td>${item.service_name}</td>
+                        <td><span class="status-indicator ${item.status}"></span></td>
+                        <td>${cpuUsage}%</td>
+                        <td>${memoryUsage}%</td>
+                        <td>${responseTime}ms</td>
+                        <td>${item.log_summary || '-'}</td>
+                        <td>${item.metric_summary || '-'}</td>
+                    </tr>
+                `;
+            }).join("");
+        }
+        
+        // Search trace
+        function searchTrace() {
+            const input = document.getElementById("trace-input");
+            const traceId = input.value.trim();
+            if (traceId) {
+                searchByTraceId(traceId);
+            }
+        }
+        
+        // Search by trace_id
+        async function searchByTraceId(traceId) {
+            try {
+                let data;
+                if (DATA_SOURCE === 'api') {
+                    const response = await fetch(`/api/logs/trace/${traceId}`);
+                    data = await response.json();
+                } else if (DATA_SOURCE === 'json') {
+                    const response = await fetch("simulated_microservice_logs.json");
+                    const allLogs = await response.json();
+                    const filteredLogs = allLogs.filter(log => log.trace_id === traceId);
+                    filteredLogs.sort((a, b) => new Date(a.log_time) - new Date(b.log_time));
+                    
+                    const services = [...new Set(filteredLogs.map(log => log.service_name))];
+                    const levelCounts = {};
+                    filteredLogs.forEach(log => {
+                        const level = log.log_level || 'Info';
+                        levelCounts[level] = (levelCounts[level] || 0) + 1;
+                    });
+                    
+                    let totalTime = '';
+                    if (filteredLogs.length >= 2) {
+                        const first = new Date(filteredLogs[0].log_time);
+                        const last = new Date(filteredLogs[filteredLogs.length - 1].log_time);
+                        const duration = (last - first) / 1000;
+                        totalTime = `${duration.toFixed(2)}s`;
+                    }
+                    
+                    const errors = filteredLogs.filter(log => log.log_level === 'Error');
+                    const warns = filteredLogs.filter(log => log.log_level === 'Warn');
+                    
+                    let analysis = { summary: 'Trace running normally', issues: [], suggestions: [] };
+                    if (errors.length > 0) {
+                        analysis.summary = `${errors.length} errors found in this trace`;
+                        analysis.issues = errors.map(log => ({
+                            service: log.service_name,
+                            time: log.log_time,
+                            message: log.log_content
+                        }));
+                        analysis.suggestions = [
+                            'Check error logs of related services to locate root cause',
+                            'If database connection issue, consider increasing connection pool size',
+                            'If third-party API issue, consider adding retry mechanism and timeout settings'
+                        ];
+                    }
+                    if (warns.length > 0) {
+                        if (analysis.summary === 'Trace running normally') {
+                            analysis.summary = `${warns.length} warnings found in this trace`;
+                        } else {
+                            analysis.summary += ` and ${warns.length} warnings`;
+                        }
+                        analysis.suggestions.push('Pay attention to warning messages to prevent potential issues');
+                    }
+                    
+                    data = {
+                        "trace_id": traceId,
+                        "total_logs": filteredLogs.length,
+                        "services": services,
+                        "duration": totalTime,
+                        "level_counts": {
+                            "Error": levelCounts.Error || 0,
+                            "Warn": levelCounts.Warn || 0,
+                            "Info": levelCounts.Info || 0,
+                            "Debug": levelCounts.Debug || 0
+                        },
+                        "analysis": analysis,
+                        "logs": filteredLogs
+                    };
+                } else {
+                    // Mock search result
+                    const filteredLogs = mockLogs.filter(log => log.trace_id === traceId);
+                    data = {
+                        "trace_id": traceId,
+                        "total_logs": filteredLogs.length,
+                        "services": [...new Set(filteredLogs.map(log => log.service_name))],
+                        "duration": "0.05s",
+                        "level_counts": {
+                            "Error": filteredLogs.filter(l => l.log_level === "Error").length,
+                            "Warn": filteredLogs.filter(l => l.log_level === "Warn").length,
+                            "Info": filteredLogs.filter(l => l.log_level === "Info").length,
+                            "Debug": 0
+                        },
+                        "analysis": {
+                            "summary": filteredLogs.some(l => l.log_level === "Error") 
+                                ? "Errors detected in trace" 
+                                : "Trace completed successfully",
+                            "issues": filteredLogs
+                                .filter(l => l.log_level === "Error" || l.log_level === "Warn")
+                                .map(l => ({
+                                    service: l.service_name,
+                                    time: l.log_time,
+                                    message: l.log_content
+                                }))
+                        },
+                        "logs": filteredLogs
+                    };
+                }
+                
+                // Show results, hide empty state
+                document.getElementById("result-section").classList.add("active");
+                document.getElementById("empty-state").style.display = "none";
+                
+                // Update basic info
+                document.getElementById("result-trace-id").innerText = traceId;
+                document.getElementById("stat-total").innerText = data.total_logs;
+                document.getElementById("stat-services").innerText = data.services.length;
+                document.getElementById("stat-duration").innerText = data.duration || "-";
+                document.getElementById("stat-errors").innerText = data.level_counts.Error;
+                
+                // Update analysis summary
+                const summary = document.getElementById("analysis-summary");
+                const text = document.getElementById("analysis-text");
+                text.innerText = data.analysis.summary;
+                
+                // Set summary style
+                summary.className = "analysis-summary";
+                if (data.level_counts.Error > 0) {
+                    summary.classList.add("error");
+                } else if (data.level_counts.Warn > 0) {
+                    summary.classList.add("warning");
+                } else {
+                    summary.classList.add("success");
+                }
+                
+                // Update issues list
+                const issuesList = document.getElementById("issues-list");
+                if (data.analysis.issues.length > 0) {
+                    issuesList.innerHTML = data.analysis.issues.map(issue => `
+                        <div class="issue-item">
+                            <div class="issue-service">${issue.service}</div>
+                            <div class="issue-time">${issue.time}</div>
+                            <div class="issue-message">${issue.message}</div>
+                        </div>
+                    `).join("");
+                } else {
+                    issuesList.innerHTML = '<p style="color:#888; text-align:center; padding:10px;">No issues found</p>';
+                }
+                
+                // Update suggestions list
+                const suggestionsList = document.getElementById("suggestions-list");
+                suggestionsList.innerHTML = data.analysis.suggestions.map(suggestion => `
+                    <div class="suggestion-item">
+                        <span class="suggestion-icon">•</span>
+                        <span class="suggestion-text">${suggestion}</span>
+                    </div>
+                `).join("");
+                
+                // Update logs list
+                const logsList = document.getElementById("trace-logs");
+                logsList.innerHTML = data.logs.map(log => `
+                    <div class="log-item ${log.log_level.toLowerCase()}">
+                        <div class="log-time">${log.log_time}</div>
+                        <div class="log-content">${log.log_content}</div>
+                        <div class="log-meta">
+                            <span>${log.service_name}</span>
+                            <span>${log.client_ip}</span>
+                        </div>
+                    </div>
+                `).join("");
+                
+            } catch (error) {
+                console.error("Search failed:", error);
+                alert("Search failed, please check trace_id");
+            }
+        }
+        
+        // Search on Enter key
+        document.getElementById("trace-input").addEventListener("keyup", (e) => {
+            if (e.key === "Enter") {
+                searchTrace();
+            }
+        });
+        
+        // Mock data fallback
+        const mockPerformanceData = [
+          {"user_id": "u431", "trace_id": "c94d6825-3754-44de-8a42-fc2d860f496f", "service_name": "gateway-service", "metric": [{"name": "cpu_usage", "value": 65, "unit": "%"}, {"name": "memory_usage", "value": 61, "unit": "%"}, {"name": "response_time", "value": 115, "unit": "ms"}], "metric_summary": "System resources are high", "log": [{"timestamp": "2026-06-04T16:32:34Z", "level": "INFO", "message": "request processed"}, {"timestamp": "2026-06-04T16:33:04Z", "level": "WARN", "message": "high latency warning"}], "log_summary": "Service running normally", "status": "warning", "total_tasks": 287, "normal_tasks": 159, "abnormal_tasks": 7, "blocked_tasks": 9, "warning_tasks": 12},
+          {"user_id": "u123", "trace_id": "c94d6825-3754-44de-8a42-fc2d860f496f", "service_name": "auth-service", "metric": [{"name": "cpu_usage", "value": 45, "unit": "%"}, {"name": "memory_usage", "value": 52, "unit": "%"}, {"name": "response_time", "value": 45, "unit": "ms"}], "metric_summary": "System resources normal", "log": [{"timestamp": "2026-06-04T16:32:35Z", "level": "INFO", "message": "authentication successful"}], "log_summary": "Service running normally", "status": "healthy", "total_tasks": 156, "normal_tasks": 145, "abnormal_tasks": 3, "blocked_tasks": 2, "warning_tasks": 6},
+          {"user_id": "u456", "trace_id": "c94d6825-3754-44de-8a42-fc2d860f496f", "service_name": "user-service", "metric": [{"name": "cpu_usage", "value": 85, "unit": "%"}, {"name": "memory_usage", "value": 88, "unit": "%"}, {"name": "response_time", "value": 180, "unit": "ms"}], "metric_summary": "System resources critically high, service may be blocked", "log": [{"timestamp": "2026-06-04T16:32:36Z", "level": "ERROR", "message": "database connection failed"}, {"timestamp": "2026-06-04T16:32:37Z", "level": "ERROR", "message": "request timeout"}], "log_summary": "Service has 2 errors in the last minute", "status": "critical", "total_tasks": 312, "normal_tasks": 89, "abnormal_tasks": 45, "blocked_tasks": 12, "warning_tasks": 23},
+          {"user_id": "u789", "trace_id": "c94d6825-3754-44de-8a42-fc2d860f496f", "service_name": "order-service", "metric": [{"name": "cpu_usage", "value": 55, "unit": "%"}, {"name": "memory_usage", "value": 62, "unit": "%"}, {"name": "response_time", "value": 78, "unit": "ms"}], "metric_summary": "System resources normal", "log": [{"timestamp": "2026-06-04T16:32:38Z", "level": "INFO", "message": "order created successfully"}], "log_summary": "Service running normally", "status": "healthy", "total_tasks": 203, "normal_tasks": 189, "abnormal_tasks": 5, "blocked_tasks": 1, "warning_tasks": 8},
+          {"user_id": "u036", "trace_id": "c94d6825-3754-44de-8a42-fc2d860f496f", "service_name": "pay-service", "metric": [{"name": "cpu_usage", "value": 72, "unit": "%"}, {"name": "memory_usage", "value": 75, "unit": "%"}, {"name": "response_time", "value": 125, "unit": "ms"}], "metric_summary": "System resources high", "log": [{"timestamp": "2026-06-04T16:32:39Z", "level": "WARN", "message": "third-party payment API slow"}, {"timestamp": "2026-06-04T16:32:40Z", "level": "WARN", "message": "retry triggered"}], "log_summary": "Service has 2 warnings in the last minute", "status": "warning", "total_tasks": 167, "normal_tasks": 134, "abnormal_tasks": 12, "blocked_tasks": 3, "warning_tasks": 18},
+          {"user_id": "u170", "trace_id": "c94d6825-3754-44de-8a42-fc2d860f496f", "service_name": "goods-service", "metric": [{"name": "cpu_usage", "value": 42, "unit": "%"}, {"name": "memory_usage", "value": 48, "unit": "%"}, {"name": "response_time", "value": 52, "unit": "ms"}], "metric_summary": "System resources normal", "log": [{"timestamp": "2026-06-04T16:32:41Z", "level": "INFO", "message": "inventory check completed"}], "log_summary": "Service running normally", "status": "healthy", "total_tasks": 145, "normal_tasks": 138, "abnormal_tasks": 2, "blocked_tasks": 0, "warning_tasks": 5},
+          {"user_id": "u508", "trace_id": "c94d6825-3754-44de-8a42-fc2d860f496f", "service_name": "cart-service", "metric": [{"name": "cpu_usage", "value": 38, "unit": "%"}, {"name": "memory_usage", "value": 44, "unit": "%"}, {"name": "response_time", "value": 35, "unit": "ms"}], "metric_summary": "System resources normal", "log": [{"timestamp": "2026-06-04T16:32:42Z", "level": "INFO", "message": "cart updated"}], "log_summary": "Service running normally", "status": "healthy", "total_tasks": 98, "normal_tasks": 92, "abnormal_tasks": 1, "blocked_tasks": 0, "warning_tasks": 5},
+          {"user_id": "u607", "trace_id": "c94d6825-3754-44de-8a42-fc2d860f496f", "service_name": "notify-service", "metric": [{"name": "cpu_usage", "value": 58, "unit": "%"}, {"name": "memory_usage", "value": 55, "unit": "%"}, {"name": "response_time", "value": 68, "unit": "ms"}], "metric_summary": "System resources normal", "log": [{"timestamp": "2026-06-04T16:32:43Z", "level": "INFO", "message": "notification sent"}], "log_summary": "Service running normally", "status": "healthy", "total_tasks": 87, "normal_tasks": 82, "abnormal_tasks": 2, "blocked_tasks": 0, "warning_tasks": 3}
+        ];
+        
+        const mockServiceStatus = {
+          "services": [
+            {"service_name": "gateway-service", "status": "warning", "status_label": "Warning", "status_color": "#ffa502", "response_time_ms": 115, "cpu_usage_percent": 65, "memory_usage_percent": 61, "metric_summary": "System resources are high", "log_summary": "Service running normally", "total_tasks": 287, "normal_tasks": 159, "abnormal_tasks": 7, "blocked_tasks": 9, "warning_tasks": 12},
+            {"service_name": "auth-service", "status": "healthy", "status_label": "Healthy", "status_color": "#2ed573", "response_time_ms": 45, "cpu_usage_percent": 45, "memory_usage_percent": 52, "metric_summary": "System resources normal", "log_summary": "Service running normally", "total_tasks": 156, "normal_tasks": 145, "abnormal_tasks": 3, "blocked_tasks": 2, "warning_tasks": 6},
+            {"service_name": "user-service", "status": "critical", "status_label": "Critical", "status_color": "#ff4757", "response_time_ms": 180, "cpu_usage_percent": 85, "memory_usage_percent": 88, "metric_summary": "System resources critically high", "log_summary": "Service has 2 errors", "total_tasks": 312, "normal_tasks": 89, "abnormal_tasks": 45, "blocked_tasks": 12, "warning_tasks": 23},
+            {"service_name": "order-service", "status": "healthy", "status_label": "Healthy", "status_color": "#2ed573", "response_time_ms": 78, "cpu_usage_percent": 55, "memory_usage_percent": 62, "metric_summary": "System resources normal", "log_summary": "Service running normally", "total_tasks": 203, "normal_tasks": 189, "abnormal_tasks": 5, "blocked_tasks": 1, "warning_tasks": 8},
+            {"service_name": "pay-service", "status": "warning", "status_label": "Warning", "status_color": "#ffa502", "response_time_ms": 125, "cpu_usage_percent": 72, "memory_usage_percent": 75, "metric_summary": "System resources high", "log_summary": "Service has 2 warnings", "total_tasks": 167, "normal_tasks": 134, "abnormal_tasks": 12, "blocked_tasks": 3, "warning_tasks": 18},
+            {"service_name": "goods-service", "status": "healthy", "status_label": "Healthy", "status_color": "#2ed573", "response_time_ms": 52, "cpu_usage_percent": 42, "memory_usage_percent": 48, "metric_summary": "System resources normal", "log_summary": "Service running normally", "total_tasks": 145, "normal_tasks": 138, "abnormal_tasks": 2, "blocked_tasks": 0, "warning_tasks": 5},
+            {"service_name": "cart-service", "status": "healthy", "status_label": "Healthy", "status_color": "#2ed573", "response_time_ms": 35, "cpu_usage_percent": 38, "memory_usage_percent": 44, "metric_summary": "System resources normal", "log_summary": "Service running normally", "total_tasks": 98, "normal_tasks": 92, "abnormal_tasks": 1, "blocked_tasks": 0, "warning_tasks": 5},
+            {"service_name": "notify-service", "status": "healthy", "status_label": "Healthy", "status_color": "#2ed573", "response_time_ms": 68, "cpu_usage_percent": 58, "memory_usage_percent": 55, "metric_summary": "System resources normal", "log_summary": "Service running normally", "total_tasks": 87, "normal_tasks": 82, "abnormal_tasks": 2, "blocked_tasks": 0, "warning_tasks": 3}
+          ],
+          "summary": {"total_services": 8, "critical_count": 1, "warning_count": 2, "healthy_count": 5}
+        };
+        
+        const mockTraceIds = [
+          {"trace_id": "c94d6825-3754-44de-8a42-fc2d860f496f", "count": 10},
+          {"trace_id": "c6895623-e855-4eb1-afa9-9c369182d0b4", "count": 10},
+          {"trace_id": "f1be4074-8039-43d8-b06a-a68a6326cbad", "count": 10},
+          {"trace_id": "7f16d014-becd-40db-aa42-1aad3674ea6f", "count": 10},
+          {"trace_id": "2eaaaf6d-accd-4525-a244-71e7a3523993", "count": 10},
+          {"trace_id": "cb797a3e-ac1f-455c-8c24-71e5f24a801d", "count": 10},
+          {"trace_id": "138228e4-ad12-4b83-9806-d4a523369417", "count": 10},
+          {"trace_id": "1f5f05a6-5c92-4dbe-a879-a6a6b5095cb4", "count": 10},
+          {"trace_id": "4dfabd31-a68c-429d-a4bc-1f09c0102f5c", "count": 10},
+          {"trace_id": "010a6448-ed8b-4552-9dd3-a8fbf554240b", "count": 10}
+        ];
+        
+        const mockLogs = [
+          {"log_time": "2026-06-04 16:07:11", "service_name": "order-service", "log_level": "Error", "log_content": "Failed again, error logged", "trace_id": "c94d6825-3754-44de-8a42-fc2d860f496f", "client_ip": "192.168.1.226"},
+          {"log_time": "2026-06-04 16:07:11", "service_name": "notify-service", "log_level": "Warn", "log_content": "Order creation failed, notifying user", "trace_id": "c94d6825-3754-44de-8a42-fc2d860f496f", "client_ip": "192.168.1.226"},
+          {"log_time": "2026-06-04 16:07:10", "service_name": "auth-service", "log_level": "Info", "log_content": "User authentication successful, uid:1002", "trace_id": "c94d6825-3754-44de-8a42-fc2d860f496f", "client_ip": "192.168.1.226"},
+          {"log_time": "2026-06-04 16:07:10", "service_name": "user-service", "log_level": "Info", "log_content": "Querying user info, uid:1002", "trace_id": "c94d6825-3754-44de-8a42-fc2d860f496f", "client_ip": "192.168.1.226"},
+          {"log_time": "2026-06-04 16:07:10", "service_name": "gateway-service", "log_level": "Info", "log_content": "Request received, routing to auth-service", "trace_id": "c94d6825-3754-44de-8a42-fc2d860f496f", "client_ip": "192.168.1.226"},
+          {"log_time": "2026-06-04 16:07:09", "service_name": "order-service", "log_level": "Warn", "log_content": "Retrying order creation...", "trace_id": "c94d6825-3754-44de-8a42-fc2d860f496f", "client_ip": "192.168.1.226"},
+          {"log_time": "2026-06-04 16:07:09", "service_name": "order-service", "log_level": "Error", "log_content": "Order creation failed: database connection timeout", "trace_id": "c94d6825-3754-44de-8a42-fc2d860f496f", "client_ip": "192.168.1.226"},
+          {"log_time": "2026-06-04 16:06:58", "service_name": "notify-service", "log_level": "Warn", "log_content": "Payment failed, notifying user", "trace_id": "c6895623-e855-4eb1-afa9-9c369182d0b4", "client_ip": "192.168.1.156"},
+          {"log_time": "2026-06-04 16:06:58", "service_name": "goods-service", "log_level": "Warn", "log_content": "Inventory rollback", "trace_id": "c6895623-e855-4eb1-afa9-9c369182d0b4", "client_ip": "192.168.1.156"},
+          {"log_time": "2026-06-04 16:06:57", "service_name": "pay-service", "log_level": "Error", "log_content": "Retry failed, order rolled back", "trace_id": "c6895623-e855-4eb1-afa9-9c369182d0b4", "client_ip": "192.168.1.156"}
+        ];
+        
+        // Configuration: set to true to use API, false to use mock data
+        const USE_API = false;
+        
+        // Initialize
+        loadStats();
+        loadTraceIds();
+        loadServiceFlow();
+        loadPerformanceLogs();
+    </script>
+</body>
+</html>

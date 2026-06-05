@@ -1,0 +1,173 @@
+[
+  {
+    "user_id": "u431",
+    "trace_id": "c94d6825-3754-44de-8a42-fc2d860f496f",
+    "service_name": "gateway-service",
+    "metric": [
+      {"name": "cpu_usage", "value": 65, "unit": "%"},
+      {"name": "memory_usage", "value": 61, "unit": "%"},
+      {"name": "response_time", "value": 115, "unit": "ms"}
+    ],
+    "metric_summary": "System resources are high",
+    "log": [
+      {"timestamp": "2026-06-04T16:32:34Z", "level": "INFO", "message": "request processed"},
+      {"timestamp": "2026-06-04T16:33:04Z", "level": "WARN", "message": "high latency warning"}
+    ],
+    "log_summary": "Service running normally",
+    "status": "warning",
+    "total_tasks": 287,
+    "normal_tasks": 159,
+    "abnormal_tasks": 7,
+    "blocked_tasks": 9,
+    "warning_tasks": 12
+  },
+  {
+    "user_id": "u123",
+    "trace_id": "c94d6825-3754-44de-8a42-fc2d860f496f",
+    "service_name": "auth-service",
+    "metric": [
+      {"name": "cpu_usage", "value": 45, "unit": "%"},
+      {"name": "memory_usage", "value": 52, "unit": "%"},
+      {"name": "response_time", "value": 45, "unit": "ms"}
+    ],
+    "metric_summary": "System resources normal",
+    "log": [
+      {"timestamp": "2026-06-04T16:32:35Z", "level": "INFO", "message": "authentication successful"}
+    ],
+    "log_summary": "Service running normally",
+    "status": "healthy",
+    "total_tasks": 156,
+    "normal_tasks": 145,
+    "abnormal_tasks": 3,
+    "blocked_tasks": 2,
+    "warning_tasks": 6
+  },
+  {
+    "user_id": "u456",
+    "trace_id": "c94d6825-3754-44de-8a42-fc2d860f496f",
+    "service_name": "user-service",
+    "metric": [
+      {"name": "cpu_usage", "value": 85, "unit": "%"},
+      {"name": "memory_usage", "value": 88, "unit": "%"},
+      {"name": "response_time", "value": 180, "unit": "ms"}
+    ],
+    "metric_summary": "System resources critically high, service may be blocked",
+    "log": [
+      {"timestamp": "2026-06-04T16:32:36Z", "level": "ERROR", "message": "database connection failed"},
+      {"timestamp": "2026-06-04T16:32:37Z", "level": "ERROR", "message": "request timeout"}
+    ],
+    "log_summary": "Service has 2 errors in the last minute",
+    "status": "critical",
+    "total_tasks": 312,
+    "normal_tasks": 89,
+    "abnormal_tasks": 45,
+    "blocked_tasks": 12,
+    "warning_tasks": 23
+  },
+  {
+    "user_id": "u789",
+    "trace_id": "c94d6825-3754-44de-8a42-fc2d860f496f",
+    "service_name": "order-service",
+    "metric": [
+      {"name": "cpu_usage", "value": 55, "unit": "%"},
+      {"name": "memory_usage", "value": 62, "unit": "%"},
+      {"name": "response_time", "value": 78, "unit": "ms"}
+    ],
+    "metric_summary": "System resources normal",
+    "log": [
+      {"timestamp": "2026-06-04T16:32:38Z", "level": "INFO", "message": "order created successfully"}
+    ],
+    "log_summary": "Service running normally",
+    "status": "healthy",
+    "total_tasks": 203,
+    "normal_tasks": 189,
+    "abnormal_tasks": 5,
+    "blocked_tasks": 1,
+    "warning_tasks": 8
+  },
+  {
+    "user_id": "u036",
+    "trace_id": "c94d6825-3754-44de-8a42-fc2d860f496f",
+    "service_name": "pay-service",
+    "metric": [
+      {"name": "cpu_usage", "value": 72, "unit": "%"},
+      {"name": "memory_usage", "value": 75, "unit": "%"},
+      {"name": "response_time", "value": 125, "unit": "ms"}
+    ],
+    "metric_summary": "System resources high",
+    "log": [
+      {"timestamp": "2026-06-04T16:32:39Z", "level": "WARN", "message": "third-party payment API slow"},
+      {"timestamp": "2026-06-04T16:32:40Z", "level": "WARN", "message": "retry triggered"}
+    ],
+    "log_summary": "Service has 2 warnings in the last minute",
+    "status": "warning",
+    "total_tasks": 167,
+    "normal_tasks": 134,
+    "abnormal_tasks": 12,
+    "blocked_tasks": 3,
+    "warning_tasks": 18
+  },
+  {
+    "user_id": "u170",
+    "trace_id": "c94d6825-3754-44de-8a42-fc2d860f496f",
+    "service_name": "goods-service",
+    "metric": [
+      {"name": "cpu_usage", "value": 42, "unit": "%"},
+      {"name": "memory_usage", "value": 48, "unit": "%"},
+      {"name": "response_time", "value": 52, "unit": "ms"}
+    ],
+    "metric_summary": "System resources normal",
+    "log": [
+      {"timestamp": "2026-06-04T16:32:41Z", "level": "INFO", "message": "inventory check completed"}
+    ],
+    "log_summary": "Service running normally",
+    "status": "healthy",
+    "total_tasks": 145,
+    "normal_tasks": 138,
+    "abnormal_tasks": 2,
+    "blocked_tasks": 0,
+    "warning_tasks": 5
+  },
+  {
+    "user_id": "u508",
+    "trace_id": "c94d6825-3754-44de-8a42-fc2d860f496f",
+    "service_name": "cart-service",
+    "metric": [
+      {"name": "cpu_usage", "value": 38, "unit": "%"},
+      {"name": "memory_usage", "value": 44, "unit": "%"},
+      {"name": "response_time", "value": 35, "unit": "ms"}
+    ],
+    "metric_summary": "System resources normal",
+    "log": [
+      {"timestamp": "2026-06-04T16:32:42Z", "level": "INFO", "message": "cart updated"}
+    ],
+    "log_summary": "Service running normally",
+    "status": "healthy",
+    "total_tasks": 98,
+    "normal_tasks": 92,
+    "abnormal_tasks": 1,
+    "blocked_tasks": 0,
+    "warning_tasks": 5
+  },
+  {
+    "user_id": "u607",
+    "trace_id": "c94d6825-3754-44de-8a42-fc2d860f496f",
+    "service_name": "notify-service",
+    "metric": [
+      {"name": "cpu_usage", "value": 58, "unit": "%"},
+      {"name": "memory_usage", "value": 55, "unit": "%"},
+      {"name": "response_time", "value": 68, "unit": "ms"}
+    ],
+    "metric_summary": "System resources normal",
+    "log": [
+      {"timestamp": "2026-06-04T16:32:43Z", "level": "INFO", "message": "notification sent"}
+    ],
+    "log_summary": "Service running normally",
+    "status": "healthy",
+    "total_tasks": 87,
+    "normal_tasks": 82,
+    "abnormal_tasks": 2,
+    "blocked_tasks": 0,
+    "warning_tasks": 3
+  }
+]

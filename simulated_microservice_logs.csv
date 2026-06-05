@@ -1,0 +1,813 @@
+﻿log_time,service_name,log_level,log_content,trace_id,client_ip
+2026-06-03 21:52:46,auth-service,Info,"User authentication successful, uid:1002",12560b42-f4c4-4b56-a377-e8a43d8280c5,192.168.1.243
+2026-06-03 21:52:46,user-service,Info,"Querying user info, uid:1002",12560b42-f4c4-4b56-a377-e8a43d8280c5,192.168.1.243
+2026-06-03 21:52:46,order-service,Error,Order creation failed: database connection timeout,12560b42-f4c4-4b56-a377-e8a43d8280c5,192.168.1.243
+2026-06-03 21:52:46,order-service,Warn,Retrying order creation...,12560b42-f4c4-4b56-a377-e8a43d8280c5,192.168.1.243
+2026-06-03 21:52:46,order-service,Error,"Failed again, error logged",12560b42-f4c4-4b56-a377-e8a43d8280c5,192.168.1.243
+2026-06-03 21:52:46,notify-service,Warn,"Order creation failed, notifying user",12560b42-f4c4-4b56-a377-e8a43d8280c5,192.168.1.243
+2026-06-03 21:52:45,gateway-service,Info,"Request received, routing to auth-service",12560b42-f4c4-4b56-a377-e8a43d8280c5,192.168.1.243
+2026-06-03 21:29:41,order-service,Warn,Retrying order creation...,742377d4-d10e-4d7b-a8c3-5b8147cfdbf9,192.168.1.74
+2026-06-03 21:29:41,order-service,Error,"Failed again, error logged",742377d4-d10e-4d7b-a8c3-5b8147cfdbf9,192.168.1.74
+2026-06-03 21:29:41,notify-service,Warn,"Order creation failed, notifying user",742377d4-d10e-4d7b-a8c3-5b8147cfdbf9,192.168.1.74
+2026-06-03 21:29:40,gateway-service,Info,"Request received, routing to auth-service",742377d4-d10e-4d7b-a8c3-5b8147cfdbf9,192.168.1.74
+2026-06-03 21:29:40,auth-service,Info,"User authentication successful, uid:1002",742377d4-d10e-4d7b-a8c3-5b8147cfdbf9,192.168.1.74
+2026-06-03 21:29:40,user-service,Info,"Querying user info, uid:1002",742377d4-d10e-4d7b-a8c3-5b8147cfdbf9,192.168.1.74
+2026-06-03 21:29:40,order-service,Error,Order creation failed: database connection timeout,742377d4-d10e-4d7b-a8c3-5b8147cfdbf9,192.168.1.74
+2026-06-03 21:10:01,notify-service,Info,Sending order notification,6c568df2-6d54-4a10-ba69-eb6d3d5714b7,192.168.1.61
+2026-06-03 21:10:00,goods-service,Info,Inventory deduction successful,6c568df2-6d54-4a10-ba69-eb6d3d5714b7,192.168.1.61
+2026-06-03 21:10:00,pay-service,Info,"Payment successful, amount:99.9",6c568df2-6d54-4a10-ba69-eb6d3d5714b7,192.168.1.61
+2026-06-03 21:10:00,cart-service,Info,Cart cleared,6c568df2-6d54-4a10-ba69-eb6d3d5714b7,192.168.1.61
+2026-06-03 21:09:59,auth-service,Info,"User authentication successful, uid:1001",6c568df2-6d54-4a10-ba69-eb6d3d5714b7,192.168.1.61
+2026-06-03 21:09:59,user-service,Info,"Querying user info, uid:1001",6c568df2-6d54-4a10-ba69-eb6d3d5714b7,192.168.1.61
+2026-06-03 21:09:59,order-service,Info,"Order created successfully, orderId:ORD001",6c568df2-6d54-4a10-ba69-eb6d3d5714b7,192.168.1.61
+2026-06-03 21:09:58,gateway-service,Info,"Request received, routing to auth-service",6c568df2-6d54-4a10-ba69-eb6d3d5714b7,192.168.1.61
+2026-06-03 20:10:30,pay-service,Warn,Retrying payment...,683da202-1223-4340-943d-1ca19145d243,192.168.1.37
+2026-06-03 20:10:30,pay-service,Error,"Retry failed, order rolled back",683da202-1223-4340-943d-1ca19145d243,192.168.1.37
+2026-06-03 20:10:30,goods-service,Warn,Inventory rollback,683da202-1223-4340-943d-1ca19145d243,192.168.1.37
+2026-06-03 20:10:30,notify-service,Warn,"Payment failed, notifying user",683da202-1223-4340-943d-1ca19145d243,192.168.1.37
+2026-06-03 20:10:29,user-service,Info,"Querying user info, uid:1003",683da202-1223-4340-943d-1ca19145d243,192.168.1.37
+2026-06-03 20:10:29,order-service,Info,"Order created successfully, orderId:ORD003",683da202-1223-4340-943d-1ca19145d243,192.168.1.37
+2026-06-03 20:10:29,goods-service,Info,Inventory deduction successful,683da202-1223-4340-943d-1ca19145d243,192.168.1.37
+2026-06-03 20:10:29,pay-service,Error,Third-party payment API call failed: connection timeout,683da202-1223-4340-943d-1ca19145d243,192.168.1.37
+2026-06-03 20:10:28,gateway-service,Info,"Request received, routing to auth-service",683da202-1223-4340-943d-1ca19145d243,192.168.1.37
+2026-06-03 20:10:28,auth-service,Info,"User authentication successful, uid:1003",683da202-1223-4340-943d-1ca19145d243,192.168.1.37
+2026-06-03 20:09:13,notify-service,Info,Sending order notification,8c15c599-45a9-449f-b7b7-b3eddeb7cf97,192.168.1.206
+2026-06-03 20:09:12,auth-service,Info,"User authentication successful, uid:1001",8c15c599-45a9-449f-b7b7-b3eddeb7cf97,192.168.1.206
+2026-06-03 20:09:12,user-service,Info,"Querying user info, uid:1001",8c15c599-45a9-449f-b7b7-b3eddeb7cf97,192.168.1.206
+2026-06-03 20:09:12,order-service,Info,"Order created successfully, orderId:ORD001",8c15c599-45a9-449f-b7b7-b3eddeb7cf97,192.168.1.206
+2026-06-03 20:09:12,goods-service,Info,Inventory deduction successful,8c15c599-45a9-449f-b7b7-b3eddeb7cf97,192.168.1.206
+2026-06-03 20:09:12,pay-service,Info,"Payment successful, amount:99.9",8c15c599-45a9-449f-b7b7-b3eddeb7cf97,192.168.1.206
+2026-06-03 20:09:12,cart-service,Info,Cart cleared,8c15c599-45a9-449f-b7b7-b3eddeb7cf97,192.168.1.206
+2026-06-03 20:09:11,gateway-service,Info,"Request received, routing to auth-service",8c15c599-45a9-449f-b7b7-b3eddeb7cf97,192.168.1.206
+2026-06-03 19:37:17,cart-service,Info,Cart cleared,fcbda896-488f-4c5f-a3c8-7b30b0570b4b,192.168.1.137
+2026-06-03 19:37:17,notify-service,Info,Sending order notification,fcbda896-488f-4c5f-a3c8-7b30b0570b4b,192.168.1.137
+2026-06-03 19:37:16,goods-service,Info,Inventory deduction successful,fcbda896-488f-4c5f-a3c8-7b30b0570b4b,192.168.1.137
+2026-06-03 19:37:16,pay-service,Info,"Payment successful, amount:99.9",fcbda896-488f-4c5f-a3c8-7b30b0570b4b,192.168.1.137
+2026-06-03 19:37:15,user-service,Info,"Querying user info, uid:1001",fcbda896-488f-4c5f-a3c8-7b30b0570b4b,192.168.1.137
+2026-06-03 19:37:15,order-service,Info,"Order created successfully, orderId:ORD001",fcbda896-488f-4c5f-a3c8-7b30b0570b4b,192.168.1.137
+2026-06-03 19:37:14,auth-service,Info,"User authentication successful, uid:1001",fcbda896-488f-4c5f-a3c8-7b30b0570b4b,192.168.1.137
+2026-06-03 19:37:13,gateway-service,Info,"Request received, routing to auth-service",fcbda896-488f-4c5f-a3c8-7b30b0570b4b,192.168.1.137
+2026-06-03 18:16:31,cart-service,Info,Cart cleared,3198dee2-409c-4c89-b298-c9ab3cc6383c,192.168.1.45
+2026-06-03 18:16:31,notify-service,Info,Sending order notification,3198dee2-409c-4c89-b298-c9ab3cc6383c,192.168.1.45
+2026-06-03 18:16:30,goods-service,Info,Inventory deduction successful,3198dee2-409c-4c89-b298-c9ab3cc6383c,192.168.1.45
+2026-06-03 18:16:30,pay-service,Info,"Payment successful, amount:99.9",3198dee2-409c-4c89-b298-c9ab3cc6383c,192.168.1.45
+2026-06-03 18:16:29,user-service,Info,"Querying user info, uid:1001",3198dee2-409c-4c89-b298-c9ab3cc6383c,192.168.1.45
+2026-06-03 18:16:29,order-service,Info,"Order created successfully, orderId:ORD001",3198dee2-409c-4c89-b298-c9ab3cc6383c,192.168.1.45
+2026-06-03 18:16:28,gateway-service,Info,"Request received, routing to auth-service",3198dee2-409c-4c89-b298-c9ab3cc6383c,192.168.1.45
+2026-06-03 18:16:28,auth-service,Info,"User authentication successful, uid:1001",3198dee2-409c-4c89-b298-c9ab3cc6383c,192.168.1.45
+2026-06-03 18:00:59,notify-service,Warn,"Order creation failed, notifying user",4f080888-7f65-4003-bbb8-26eaf728e133,192.168.1.158
+2026-06-03 18:00:58,order-service,Error,"Failed again, error logged",4f080888-7f65-4003-bbb8-26eaf728e133,192.168.1.158
+2026-06-03 18:00:57,order-service,Error,Order creation failed: database connection timeout,4f080888-7f65-4003-bbb8-26eaf728e133,192.168.1.158
+2026-06-03 18:00:57,order-service,Warn,Retrying order creation...,4f080888-7f65-4003-bbb8-26eaf728e133,192.168.1.158
+2026-06-03 18:00:56,auth-service,Info,"User authentication successful, uid:1002",4f080888-7f65-4003-bbb8-26eaf728e133,192.168.1.158
+2026-06-03 18:00:56,user-service,Info,"Querying user info, uid:1002",4f080888-7f65-4003-bbb8-26eaf728e133,192.168.1.158
+2026-06-03 18:00:55,gateway-service,Info,"Request received, routing to auth-service",4f080888-7f65-4003-bbb8-26eaf728e133,192.168.1.158
+2026-06-03 17:58:52,notify-service,Info,Sending order notification,75778b0f-7671-496e-be53-2d09c2675f3c,192.168.1.243
+2026-06-03 17:58:51,pay-service,Info,"Payment successful, amount:99.9",75778b0f-7671-496e-be53-2d09c2675f3c,192.168.1.243
+2026-06-03 17:58:51,cart-service,Info,Cart cleared,75778b0f-7671-496e-be53-2d09c2675f3c,192.168.1.243
+2026-06-03 17:58:50,user-service,Info,"Querying user info, uid:1001",75778b0f-7671-496e-be53-2d09c2675f3c,192.168.1.243
+2026-06-03 17:58:50,order-service,Info,"Order created successfully, orderId:ORD001",75778b0f-7671-496e-be53-2d09c2675f3c,192.168.1.243
+2026-06-03 17:58:50,goods-service,Info,Inventory deduction successful,75778b0f-7671-496e-be53-2d09c2675f3c,192.168.1.243
+2026-06-03 17:58:50,order-service,Warn,Retrying order creation...,6ae790e1-12be-4d4f-9638-6f0a7d56ff9d,192.168.1.106
+2026-06-03 17:58:50,order-service,Error,"Failed again, error logged",6ae790e1-12be-4d4f-9638-6f0a7d56ff9d,192.168.1.106
+2026-06-03 17:58:50,notify-service,Warn,"Order creation failed, notifying user",6ae790e1-12be-4d4f-9638-6f0a7d56ff9d,192.168.1.106
+2026-06-03 17:58:49,gateway-service,Info,"Request received, routing to auth-service",75778b0f-7671-496e-be53-2d09c2675f3c,192.168.1.243
+2026-06-03 17:58:49,auth-service,Info,"User authentication successful, uid:1001",75778b0f-7671-496e-be53-2d09c2675f3c,192.168.1.243
+2026-06-03 17:58:49,auth-service,Info,"User authentication successful, uid:1002",6ae790e1-12be-4d4f-9638-6f0a7d56ff9d,192.168.1.106
+2026-06-03 17:58:49,user-service,Info,"Querying user info, uid:1002",6ae790e1-12be-4d4f-9638-6f0a7d56ff9d,192.168.1.106
+2026-06-03 17:58:49,order-service,Error,Order creation failed: database connection timeout,6ae790e1-12be-4d4f-9638-6f0a7d56ff9d,192.168.1.106
+2026-06-03 17:58:48,gateway-service,Info,"Request received, routing to auth-service",6ae790e1-12be-4d4f-9638-6f0a7d56ff9d,192.168.1.106
+2026-06-03 17:54:52,order-service,Warn,Retrying order creation...,25739418-551c-49b8-8ef7-358c45c38525,192.168.1.79
+2026-06-03 17:54:52,order-service,Error,"Failed again, error logged",25739418-551c-49b8-8ef7-358c45c38525,192.168.1.79
+2026-06-03 17:54:52,notify-service,Warn,"Order creation failed, notifying user",25739418-551c-49b8-8ef7-358c45c38525,192.168.1.79
+2026-06-03 17:54:51,gateway-service,Info,"Request received, routing to auth-service",25739418-551c-49b8-8ef7-358c45c38525,192.168.1.79
+2026-06-03 17:54:51,auth-service,Info,"User authentication successful, uid:1002",25739418-551c-49b8-8ef7-358c45c38525,192.168.1.79
+2026-06-03 17:54:51,user-service,Info,"Querying user info, uid:1002",25739418-551c-49b8-8ef7-358c45c38525,192.168.1.79
+2026-06-03 17:54:51,order-service,Error,Order creation failed: database connection timeout,25739418-551c-49b8-8ef7-358c45c38525,192.168.1.79
+2026-06-03 17:48:40,notify-service,Warn,"Order creation failed, notifying user",3e438dae-c5d0-4be5-b620-ba8dfe392939,192.168.1.119
+2026-06-03 17:48:39,order-service,Warn,Retrying order creation...,3e438dae-c5d0-4be5-b620-ba8dfe392939,192.168.1.119
+2026-06-03 17:48:39,order-service,Error,"Failed again, error logged",3e438dae-c5d0-4be5-b620-ba8dfe392939,192.168.1.119
+2026-06-03 17:48:38,user-service,Info,"Querying user info, uid:1002",3e438dae-c5d0-4be5-b620-ba8dfe392939,192.168.1.119
+2026-06-03 17:48:38,order-service,Error,Order creation failed: database connection timeout,3e438dae-c5d0-4be5-b620-ba8dfe392939,192.168.1.119
+2026-06-03 17:48:37,gateway-service,Info,"Request received, routing to auth-service",3e438dae-c5d0-4be5-b620-ba8dfe392939,192.168.1.119
+2026-06-03 17:48:37,auth-service,Info,"User authentication successful, uid:1002",3e438dae-c5d0-4be5-b620-ba8dfe392939,192.168.1.119
+2026-06-03 17:48:36,notify-service,Warn,"Payment failed, notifying user",157a0822-83f7-4aa0-9f2a-dc9fd1d63495,192.168.1.89
+2026-06-03 17:48:35,goods-service,Info,Inventory deduction successful,157a0822-83f7-4aa0-9f2a-dc9fd1d63495,192.168.1.89
+2026-06-03 17:48:35,pay-service,Error,Third-party payment API call failed: connection timeout,157a0822-83f7-4aa0-9f2a-dc9fd1d63495,192.168.1.89
+2026-06-03 17:48:35,pay-service,Warn,Retrying payment...,157a0822-83f7-4aa0-9f2a-dc9fd1d63495,192.168.1.89
+2026-06-03 17:48:35,pay-service,Error,"Retry failed, order rolled back",157a0822-83f7-4aa0-9f2a-dc9fd1d63495,192.168.1.89
+2026-06-03 17:48:35,goods-service,Warn,Inventory rollback,157a0822-83f7-4aa0-9f2a-dc9fd1d63495,192.168.1.89
+2026-06-03 17:48:34,gateway-service,Info,"Request received, routing to auth-service",157a0822-83f7-4aa0-9f2a-dc9fd1d63495,192.168.1.89
+2026-06-03 17:48:34,auth-service,Info,"User authentication successful, uid:1003",157a0822-83f7-4aa0-9f2a-dc9fd1d63495,192.168.1.89
+2026-06-03 17:48:34,user-service,Info,"Querying user info, uid:1003",157a0822-83f7-4aa0-9f2a-dc9fd1d63495,192.168.1.89
+2026-06-03 17:48:34,order-service,Info,"Order created successfully, orderId:ORD003",157a0822-83f7-4aa0-9f2a-dc9fd1d63495,192.168.1.89
+2026-06-03 17:09:51,order-service,Error,"Failed again, error logged",5866b2dd-40df-464a-957d-da0fde6bdfa3,192.168.1.51
+2026-06-03 17:09:51,notify-service,Warn,"Order creation failed, notifying user",5866b2dd-40df-464a-957d-da0fde6bdfa3,192.168.1.51
+2026-06-03 17:09:50,user-service,Info,"Querying user info, uid:1002",5866b2dd-40df-464a-957d-da0fde6bdfa3,192.168.1.51
+2026-06-03 17:09:50,order-service,Error,Order creation failed: database connection timeout,5866b2dd-40df-464a-957d-da0fde6bdfa3,192.168.1.51
+2026-06-03 17:09:50,order-service,Warn,Retrying order creation...,5866b2dd-40df-464a-957d-da0fde6bdfa3,192.168.1.51
+2026-06-03 17:09:49,gateway-service,Info,"Request received, routing to auth-service",5866b2dd-40df-464a-957d-da0fde6bdfa3,192.168.1.51
+2026-06-03 17:09:49,auth-service,Info,"User authentication successful, uid:1002",5866b2dd-40df-464a-957d-da0fde6bdfa3,192.168.1.51
+2026-06-03 16:08:41,notify-service,Warn,"Payment failed, notifying user",a44cf0e2-d294-4b1e-9921-7fcc07148707,192.168.1.235
+2026-06-03 16:08:40,pay-service,Error,"Retry failed, order rolled back",a44cf0e2-d294-4b1e-9921-7fcc07148707,192.168.1.235
+2026-06-03 16:08:40,goods-service,Warn,Inventory rollback,a44cf0e2-d294-4b1e-9921-7fcc07148707,192.168.1.235
+2026-06-03 16:08:39,pay-service,Error,Third-party payment API call failed: connection timeout,a44cf0e2-d294-4b1e-9921-7fcc07148707,192.168.1.235
+2026-06-03 16:08:39,pay-service,Warn,Retrying payment...,a44cf0e2-d294-4b1e-9921-7fcc07148707,192.168.1.235
+2026-06-03 16:08:38,goods-service,Info,Inventory deduction successful,a44cf0e2-d294-4b1e-9921-7fcc07148707,192.168.1.235
+2026-06-03 16:08:37,user-service,Info,"Querying user info, uid:1003",a44cf0e2-d294-4b1e-9921-7fcc07148707,192.168.1.235
+2026-06-03 16:08:37,order-service,Info,"Order created successfully, orderId:ORD003",a44cf0e2-d294-4b1e-9921-7fcc07148707,192.168.1.235
+2026-06-03 16:08:36,gateway-service,Info,"Request received, routing to auth-service",a44cf0e2-d294-4b1e-9921-7fcc07148707,192.168.1.235
+2026-06-03 16:08:36,auth-service,Info,"User authentication successful, uid:1003",a44cf0e2-d294-4b1e-9921-7fcc07148707,192.168.1.235
+2026-06-03 15:35:11,pay-service,Error,"Retry failed, order rolled back",31ca55bd-4f0f-4176-97e5-2515d9195912,192.168.1.207
+2026-06-03 15:35:11,goods-service,Warn,Inventory rollback,31ca55bd-4f0f-4176-97e5-2515d9195912,192.168.1.207
+2026-06-03 15:35:11,notify-service,Warn,"Payment failed, notifying user",31ca55bd-4f0f-4176-97e5-2515d9195912,192.168.1.207
+2026-06-03 15:35:10,goods-service,Info,Inventory deduction successful,31ca55bd-4f0f-4176-97e5-2515d9195912,192.168.1.207
+2026-06-03 15:35:10,pay-service,Error,Third-party payment API call failed: connection timeout,31ca55bd-4f0f-4176-97e5-2515d9195912,192.168.1.207
+2026-06-03 15:35:10,pay-service,Warn,Retrying payment...,31ca55bd-4f0f-4176-97e5-2515d9195912,192.168.1.207
+2026-06-03 15:35:09,user-service,Info,"Querying user info, uid:1003",31ca55bd-4f0f-4176-97e5-2515d9195912,192.168.1.207
+2026-06-03 15:35:09,order-service,Info,"Order created successfully, orderId:ORD003",31ca55bd-4f0f-4176-97e5-2515d9195912,192.168.1.207
+2026-06-03 15:35:08,gateway-service,Info,"Request received, routing to auth-service",31ca55bd-4f0f-4176-97e5-2515d9195912,192.168.1.207
+2026-06-03 15:35:08,auth-service,Info,"User authentication successful, uid:1003",31ca55bd-4f0f-4176-97e5-2515d9195912,192.168.1.207
+2026-06-03 15:21:24,notify-service,Warn,"Order creation failed, notifying user",d7fd8989-1027-4b82-b240-1e30d251f6c6,192.168.1.105
+2026-06-03 15:21:23,order-service,Warn,Retrying order creation...,d7fd8989-1027-4b82-b240-1e30d251f6c6,192.168.1.105
+2026-06-03 15:21:23,order-service,Error,"Failed again, error logged",d7fd8989-1027-4b82-b240-1e30d251f6c6,192.168.1.105
+2026-06-03 15:21:22,user-service,Info,"Querying user info, uid:1002",d7fd8989-1027-4b82-b240-1e30d251f6c6,192.168.1.105
+2026-06-03 15:21:22,order-service,Error,Order creation failed: database connection timeout,d7fd8989-1027-4b82-b240-1e30d251f6c6,192.168.1.105
+2026-06-03 15:21:21,gateway-service,Info,"Request received, routing to auth-service",d7fd8989-1027-4b82-b240-1e30d251f6c6,192.168.1.105
+2026-06-03 15:21:21,auth-service,Info,"User authentication successful, uid:1002",d7fd8989-1027-4b82-b240-1e30d251f6c6,192.168.1.105
+2026-06-03 14:37:45,notify-service,Warn,"Payment failed, notifying user",cbdc917f-846b-4f74-b1ec-9bb6093ddd41,192.168.1.230
+2026-06-03 14:37:44,goods-service,Info,Inventory deduction successful,cbdc917f-846b-4f74-b1ec-9bb6093ddd41,192.168.1.230
+2026-06-03 14:37:44,pay-service,Error,Third-party payment API call failed: connection timeout,cbdc917f-846b-4f74-b1ec-9bb6093ddd41,192.168.1.230
+2026-06-03 14:37:44,pay-service,Warn,Retrying payment...,cbdc917f-846b-4f74-b1ec-9bb6093ddd41,192.168.1.230
+2026-06-03 14:37:44,pay-service,Error,"Retry failed, order rolled back",cbdc917f-846b-4f74-b1ec-9bb6093ddd41,192.168.1.230
+2026-06-03 14:37:44,goods-service,Warn,Inventory rollback,cbdc917f-846b-4f74-b1ec-9bb6093ddd41,192.168.1.230
+2026-06-03 14:37:43,gateway-service,Info,"Request received, routing to auth-service",cbdc917f-846b-4f74-b1ec-9bb6093ddd41,192.168.1.230
+2026-06-03 14:37:43,auth-service,Info,"User authentication successful, uid:1003",cbdc917f-846b-4f74-b1ec-9bb6093ddd41,192.168.1.230
+2026-06-03 14:37:43,user-service,Info,"Querying user info, uid:1003",cbdc917f-846b-4f74-b1ec-9bb6093ddd41,192.168.1.230
+2026-06-03 14:37:43,order-service,Info,"Order created successfully, orderId:ORD003",cbdc917f-846b-4f74-b1ec-9bb6093ddd41,192.168.1.230
+2026-06-03 14:17:24,order-service,Error,Order creation failed: database connection timeout,bd832678-0ce3-4d97-b95d-39d3c517b517,192.168.1.30
+2026-06-03 14:17:24,order-service,Warn,Retrying order creation...,bd832678-0ce3-4d97-b95d-39d3c517b517,192.168.1.30
+2026-06-03 14:17:24,order-service,Error,"Failed again, error logged",bd832678-0ce3-4d97-b95d-39d3c517b517,192.168.1.30
+2026-06-03 14:17:24,notify-service,Warn,"Order creation failed, notifying user",bd832678-0ce3-4d97-b95d-39d3c517b517,192.168.1.30
+2026-06-03 14:17:23,gateway-service,Info,"Request received, routing to auth-service",bd832678-0ce3-4d97-b95d-39d3c517b517,192.168.1.30
+2026-06-03 14:17:23,auth-service,Info,"User authentication successful, uid:1002",bd832678-0ce3-4d97-b95d-39d3c517b517,192.168.1.30
+2026-06-03 14:17:23,user-service,Info,"Querying user info, uid:1002",bd832678-0ce3-4d97-b95d-39d3c517b517,192.168.1.30
+2026-06-03 14:06:53,notify-service,Warn,"Payment failed, notifying user",84c486b8-bd63-43db-816d-79cf4a59df34,192.168.1.205
+2026-06-03 14:06:52,pay-service,Error,"Retry failed, order rolled back",84c486b8-bd63-43db-816d-79cf4a59df34,192.168.1.205
+2026-06-03 14:06:52,goods-service,Warn,Inventory rollback,84c486b8-bd63-43db-816d-79cf4a59df34,192.168.1.205
+2026-06-03 14:06:51,pay-service,Error,Third-party payment API call failed: connection timeout,84c486b8-bd63-43db-816d-79cf4a59df34,192.168.1.205
+2026-06-03 14:06:51,pay-service,Warn,Retrying payment...,84c486b8-bd63-43db-816d-79cf4a59df34,192.168.1.205
+2026-06-03 14:06:50,user-service,Info,"Querying user info, uid:1003",84c486b8-bd63-43db-816d-79cf4a59df34,192.168.1.205
+2026-06-03 14:06:50,order-service,Info,"Order created successfully, orderId:ORD003",84c486b8-bd63-43db-816d-79cf4a59df34,192.168.1.205
+2026-06-03 14:06:50,goods-service,Info,Inventory deduction successful,84c486b8-bd63-43db-816d-79cf4a59df34,192.168.1.205
+2026-06-03 14:06:49,gateway-service,Info,"Request received, routing to auth-service",84c486b8-bd63-43db-816d-79cf4a59df34,192.168.1.205
+2026-06-03 14:06:49,auth-service,Info,"User authentication successful, uid:1003",84c486b8-bd63-43db-816d-79cf4a59df34,192.168.1.205
+2026-06-03 13:35:20,goods-service,Info,Inventory deduction successful,5b06a3f4-cada-4339-a91d-2d642f5334e0,192.168.1.100
+2026-06-03 13:35:20,pay-service,Info,"Payment successful, amount:99.9",5b06a3f4-cada-4339-a91d-2d642f5334e0,192.168.1.100
+2026-06-03 13:35:20,cart-service,Info,Cart cleared,5b06a3f4-cada-4339-a91d-2d642f5334e0,192.168.1.100
+2026-06-03 13:35:20,notify-service,Info,Sending order notification,5b06a3f4-cada-4339-a91d-2d642f5334e0,192.168.1.100
+2026-06-03 13:35:19,gateway-service,Info,"Request received, routing to auth-service",5b06a3f4-cada-4339-a91d-2d642f5334e0,192.168.1.100
+2026-06-03 13:35:19,auth-service,Info,"User authentication successful, uid:1001",5b06a3f4-cada-4339-a91d-2d642f5334e0,192.168.1.100
+2026-06-03 13:35:19,user-service,Info,"Querying user info, uid:1001",5b06a3f4-cada-4339-a91d-2d642f5334e0,192.168.1.100
+2026-06-03 13:35:19,order-service,Info,"Order created successfully, orderId:ORD001",5b06a3f4-cada-4339-a91d-2d642f5334e0,192.168.1.100
+2026-06-03 13:27:21,pay-service,Info,"Payment successful, amount:99.9",6249ef70-ce58-42ad-be4f-fc5b60b1e27d,192.168.1.141
+2026-06-03 13:27:21,cart-service,Info,Cart cleared,6249ef70-ce58-42ad-be4f-fc5b60b1e27d,192.168.1.141
+2026-06-03 13:27:21,notify-service,Info,Sending order notification,6249ef70-ce58-42ad-be4f-fc5b60b1e27d,192.168.1.141
+2026-06-03 13:27:20,order-service,Info,"Order created successfully, orderId:ORD001",6249ef70-ce58-42ad-be4f-fc5b60b1e27d,192.168.1.141
+2026-06-03 13:27:20,goods-service,Info,Inventory deduction successful,6249ef70-ce58-42ad-be4f-fc5b60b1e27d,192.168.1.141
+2026-06-03 13:27:19,gateway-service,Info,"Request received, routing to auth-service",6249ef70-ce58-42ad-be4f-fc5b60b1e27d,192.168.1.141
+2026-06-03 13:27:19,auth-service,Info,"User authentication successful, uid:1001",6249ef70-ce58-42ad-be4f-fc5b60b1e27d,192.168.1.141
+2026-06-03 13:27:19,user-service,Info,"Querying user info, uid:1001",6249ef70-ce58-42ad-be4f-fc5b60b1e27d,192.168.1.141
+2026-06-03 13:24:40,order-service,Warn,Retrying order creation...,f2e8c91a-5c72-41de-8a21-dece0bb6a6b0,192.168.1.224
+2026-06-03 13:24:40,order-service,Error,"Failed again, error logged",f2e8c91a-5c72-41de-8a21-dece0bb6a6b0,192.168.1.224
+2026-06-03 13:24:40,notify-service,Warn,"Order creation failed, notifying user",f2e8c91a-5c72-41de-8a21-dece0bb6a6b0,192.168.1.224
+2026-06-03 13:24:39,gateway-service,Info,"Request received, routing to auth-service",f2e8c91a-5c72-41de-8a21-dece0bb6a6b0,192.168.1.224
+2026-06-03 13:24:39,auth-service,Info,"User authentication successful, uid:1002",f2e8c91a-5c72-41de-8a21-dece0bb6a6b0,192.168.1.224
+2026-06-03 13:24:39,user-service,Info,"Querying user info, uid:1002",f2e8c91a-5c72-41de-8a21-dece0bb6a6b0,192.168.1.224
+2026-06-03 13:24:39,order-service,Error,Order creation failed: database connection timeout,f2e8c91a-5c72-41de-8a21-dece0bb6a6b0,192.168.1.224
+2026-06-03 13:20:42,order-service,Error,"Failed again, error logged",4519dba5-c744-4160-9d1b-c634dc051b0d,192.168.1.120
+2026-06-03 13:20:42,notify-service,Warn,"Order creation failed, notifying user",4519dba5-c744-4160-9d1b-c634dc051b0d,192.168.1.120
+2026-06-03 13:20:41,order-service,Error,Order creation failed: database connection timeout,4519dba5-c744-4160-9d1b-c634dc051b0d,192.168.1.120
+2026-06-03 13:20:41,order-service,Warn,Retrying order creation...,4519dba5-c744-4160-9d1b-c634dc051b0d,192.168.1.120
+2026-06-03 13:20:40,auth-service,Info,"User authentication successful, uid:1002",4519dba5-c744-4160-9d1b-c634dc051b0d,192.168.1.120
+2026-06-03 13:20:40,user-service,Info,"Querying user info, uid:1002",4519dba5-c744-4160-9d1b-c634dc051b0d,192.168.1.120
+2026-06-03 13:20:39,gateway-service,Info,"Request received, routing to auth-service",4519dba5-c744-4160-9d1b-c634dc051b0d,192.168.1.120
+2026-06-03 12:34:05,order-service,Error,"Failed again, error logged",c053fd78-8ba3-48e3-a79b-1234203cb0aa,192.168.1.44
+2026-06-03 12:34:05,notify-service,Warn,"Order creation failed, notifying user",c053fd78-8ba3-48e3-a79b-1234203cb0aa,192.168.1.44
+2026-06-03 12:34:04,order-service,Error,Order creation failed: database connection timeout,c053fd78-8ba3-48e3-a79b-1234203cb0aa,192.168.1.44
+2026-06-03 12:34:04,order-service,Warn,Retrying order creation...,c053fd78-8ba3-48e3-a79b-1234203cb0aa,192.168.1.44
+2026-06-03 12:34:03,auth-service,Info,"User authentication successful, uid:1002",c053fd78-8ba3-48e3-a79b-1234203cb0aa,192.168.1.44
+2026-06-03 12:34:03,user-service,Info,"Querying user info, uid:1002",c053fd78-8ba3-48e3-a79b-1234203cb0aa,192.168.1.44
+2026-06-03 12:34:02,gateway-service,Info,"Request received, routing to auth-service",c053fd78-8ba3-48e3-a79b-1234203cb0aa,192.168.1.44
+2026-06-03 12:27:18,goods-service,Warn,Inventory rollback,29e74ce4-3b60-4944-90ff-e3e74594baea,192.168.1.151
+2026-06-03 12:27:18,notify-service,Warn,"Payment failed, notifying user",29e74ce4-3b60-4944-90ff-e3e74594baea,192.168.1.151
+2026-06-03 12:27:17,pay-service,Error,"Retry failed, order rolled back",29e74ce4-3b60-4944-90ff-e3e74594baea,192.168.1.151
+2026-06-03 12:27:16,pay-service,Error,Third-party payment API call failed: connection timeout,29e74ce4-3b60-4944-90ff-e3e74594baea,192.168.1.151
+2026-06-03 12:27:16,pay-service,Warn,Retrying payment...,29e74ce4-3b60-4944-90ff-e3e74594baea,192.168.1.151
+2026-06-03 12:27:15,order-service,Info,"Order created successfully, orderId:ORD003",29e74ce4-3b60-4944-90ff-e3e74594baea,192.168.1.151
+2026-06-03 12:27:15,goods-service,Info,Inventory deduction successful,29e74ce4-3b60-4944-90ff-e3e74594baea,192.168.1.151
+2026-06-03 12:27:14,auth-service,Info,"User authentication successful, uid:1003",29e74ce4-3b60-4944-90ff-e3e74594baea,192.168.1.151
+2026-06-03 12:27:14,user-service,Info,"Querying user info, uid:1003",29e74ce4-3b60-4944-90ff-e3e74594baea,192.168.1.151
+2026-06-03 12:27:13,gateway-service,Info,"Request received, routing to auth-service",29e74ce4-3b60-4944-90ff-e3e74594baea,192.168.1.151
+2026-06-03 12:18:08,pay-service,Warn,Retrying payment...,f7680622-442c-4e0c-8eac-e460a911236d,192.168.1.77
+2026-06-03 12:18:08,pay-service,Error,"Retry failed, order rolled back",f7680622-442c-4e0c-8eac-e460a911236d,192.168.1.77
+2026-06-03 12:18:08,goods-service,Warn,Inventory rollback,f7680622-442c-4e0c-8eac-e460a911236d,192.168.1.77
+2026-06-03 12:18:08,notify-service,Warn,"Payment failed, notifying user",f7680622-442c-4e0c-8eac-e460a911236d,192.168.1.77
+2026-06-03 12:18:07,user-service,Info,"Querying user info, uid:1003",f7680622-442c-4e0c-8eac-e460a911236d,192.168.1.77
+2026-06-03 12:18:07,order-service,Info,"Order created successfully, orderId:ORD003",f7680622-442c-4e0c-8eac-e460a911236d,192.168.1.77
+2026-06-03 12:18:07,goods-service,Info,Inventory deduction successful,f7680622-442c-4e0c-8eac-e460a911236d,192.168.1.77
+2026-06-03 12:18:07,pay-service,Error,Third-party payment API call failed: connection timeout,f7680622-442c-4e0c-8eac-e460a911236d,192.168.1.77
+2026-06-03 12:18:06,gateway-service,Info,"Request received, routing to auth-service",f7680622-442c-4e0c-8eac-e460a911236d,192.168.1.77
+2026-06-03 12:18:06,auth-service,Info,"User authentication successful, uid:1003",f7680622-442c-4e0c-8eac-e460a911236d,192.168.1.77
+2026-06-03 12:10:15,cart-service,Info,Cart cleared,c7088297-72ba-4ca6-b3a4-950bc20a7733,192.168.1.242
+2026-06-03 12:10:15,notify-service,Info,Sending order notification,c7088297-72ba-4ca6-b3a4-950bc20a7733,192.168.1.242
+2026-06-03 12:10:14,auth-service,Info,"User authentication successful, uid:1001",c7088297-72ba-4ca6-b3a4-950bc20a7733,192.168.1.242
+2026-06-03 12:10:14,user-service,Info,"Querying user info, uid:1001",c7088297-72ba-4ca6-b3a4-950bc20a7733,192.168.1.242
+2026-06-03 12:10:14,order-service,Info,"Order created successfully, orderId:ORD001",c7088297-72ba-4ca6-b3a4-950bc20a7733,192.168.1.242
+2026-06-03 12:10:14,goods-service,Info,Inventory deduction successful,c7088297-72ba-4ca6-b3a4-950bc20a7733,192.168.1.242
+2026-06-03 12:10:14,pay-service,Info,"Payment successful, amount:99.9",c7088297-72ba-4ca6-b3a4-950bc20a7733,192.168.1.242
+2026-06-03 12:10:13,gateway-service,Info,"Request received, routing to auth-service",c7088297-72ba-4ca6-b3a4-950bc20a7733,192.168.1.242
+2026-06-03 12:06:11,notify-service,Warn,"Order creation failed, notifying user",34c25449-819f-45e5-bbb7-7b36d6f428bf,192.168.1.52
+2026-06-03 12:06:10,order-service,Error,Order creation failed: database connection timeout,34c25449-819f-45e5-bbb7-7b36d6f428bf,192.168.1.52
+2026-06-03 12:06:10,order-service,Warn,Retrying order creation...,34c25449-819f-45e5-bbb7-7b36d6f428bf,192.168.1.52
+2026-06-03 12:06:10,order-service,Error,"Failed again, error logged",34c25449-819f-45e5-bbb7-7b36d6f428bf,192.168.1.52
+2026-06-03 12:06:09,auth-service,Info,"User authentication successful, uid:1002",34c25449-819f-45e5-bbb7-7b36d6f428bf,192.168.1.52
+2026-06-03 12:06:09,user-service,Info,"Querying user info, uid:1002",34c25449-819f-45e5-bbb7-7b36d6f428bf,192.168.1.52
+2026-06-03 12:06:08,gateway-service,Info,"Request received, routing to auth-service",34c25449-819f-45e5-bbb7-7b36d6f428bf,192.168.1.52
+2026-06-03 12:03:57,pay-service,Error,"Retry failed, order rolled back",78477c02-55e8-4512-bbd3-eb7fbc7e1344,192.168.1.38
+2026-06-03 12:03:57,goods-service,Warn,Inventory rollback,78477c02-55e8-4512-bbd3-eb7fbc7e1344,192.168.1.38
+2026-06-03 12:03:57,notify-service,Warn,"Payment failed, notifying user",78477c02-55e8-4512-bbd3-eb7fbc7e1344,192.168.1.38
+2026-06-03 12:03:56,order-service,Info,"Order created successfully, orderId:ORD003",78477c02-55e8-4512-bbd3-eb7fbc7e1344,192.168.1.38
+2026-06-03 12:03:56,goods-service,Info,Inventory deduction successful,78477c02-55e8-4512-bbd3-eb7fbc7e1344,192.168.1.38
+2026-06-03 12:03:56,pay-service,Error,Third-party payment API call failed: connection timeout,78477c02-55e8-4512-bbd3-eb7fbc7e1344,192.168.1.38
+2026-06-03 12:03:56,pay-service,Warn,Retrying payment...,78477c02-55e8-4512-bbd3-eb7fbc7e1344,192.168.1.38
+2026-06-03 12:03:55,gateway-service,Info,"Request received, routing to auth-service",78477c02-55e8-4512-bbd3-eb7fbc7e1344,192.168.1.38
+2026-06-03 12:03:55,auth-service,Info,"User authentication successful, uid:1003",78477c02-55e8-4512-bbd3-eb7fbc7e1344,192.168.1.38
+2026-06-03 12:03:55,user-service,Info,"Querying user info, uid:1003",78477c02-55e8-4512-bbd3-eb7fbc7e1344,192.168.1.38
+2026-06-03 10:41:05,notify-service,Info,Sending order notification,d611e266-eb1d-4ca4-ace0-c45be4df6ce0,192.168.1.182
+2026-06-03 10:41:04,pay-service,Info,"Payment successful, amount:99.9",d611e266-eb1d-4ca4-ace0-c45be4df6ce0,192.168.1.182
+2026-06-03 10:41:04,cart-service,Info,Cart cleared,d611e266-eb1d-4ca4-ace0-c45be4df6ce0,192.168.1.182
+2026-06-03 10:41:03,goods-service,Info,Inventory deduction successful,d611e266-eb1d-4ca4-ace0-c45be4df6ce0,192.168.1.182
+2026-06-03 10:41:02,user-service,Info,"Querying user info, uid:1001",d611e266-eb1d-4ca4-ace0-c45be4df6ce0,192.168.1.182
+2026-06-03 10:41:02,order-service,Info,"Order created successfully, orderId:ORD001",d611e266-eb1d-4ca4-ace0-c45be4df6ce0,192.168.1.182
+2026-06-03 10:41:01,gateway-service,Info,"Request received, routing to auth-service",d611e266-eb1d-4ca4-ace0-c45be4df6ce0,192.168.1.182
+2026-06-03 10:41:01,auth-service,Info,"User authentication successful, uid:1001",d611e266-eb1d-4ca4-ace0-c45be4df6ce0,192.168.1.182
+2026-06-03 09:44:29,notify-service,Warn,"Payment failed, notifying user",f6e54f7e-1db6-441b-9431-413c8468a679,192.168.1.153
+2026-06-03 09:44:28,pay-service,Warn,Retrying payment...,f6e54f7e-1db6-441b-9431-413c8468a679,192.168.1.153
+2026-06-03 09:44:28,pay-service,Error,"Retry failed, order rolled back",f6e54f7e-1db6-441b-9431-413c8468a679,192.168.1.153
+2026-06-03 09:44:28,goods-service,Warn,Inventory rollback,f6e54f7e-1db6-441b-9431-413c8468a679,192.168.1.153
+2026-06-03 09:44:27,order-service,Info,"Order created successfully, orderId:ORD003",f6e54f7e-1db6-441b-9431-413c8468a679,192.168.1.153
+2026-06-03 09:44:27,goods-service,Info,Inventory deduction successful,f6e54f7e-1db6-441b-9431-413c8468a679,192.168.1.153
+2026-06-03 09:44:27,pay-service,Error,Third-party payment API call failed: connection timeout,f6e54f7e-1db6-441b-9431-413c8468a679,192.168.1.153
+2026-06-03 09:44:26,auth-service,Info,"User authentication successful, uid:1003",f6e54f7e-1db6-441b-9431-413c8468a679,192.168.1.153
+2026-06-03 09:44:26,user-service,Info,"Querying user info, uid:1003",f6e54f7e-1db6-441b-9431-413c8468a679,192.168.1.153
+2026-06-03 09:44:25,gateway-service,Info,"Request received, routing to auth-service",f6e54f7e-1db6-441b-9431-413c8468a679,192.168.1.153
+2026-06-03 09:35:17,cart-service,Info,Cart cleared,a7e397f0-b29d-438b-9505-1dc423d59a11,192.168.1.81
+2026-06-03 09:35:17,notify-service,Info,Sending order notification,a7e397f0-b29d-438b-9505-1dc423d59a11,192.168.1.81
+2026-06-03 09:35:16,goods-service,Info,Inventory deduction successful,a7e397f0-b29d-438b-9505-1dc423d59a11,192.168.1.81
+2026-06-03 09:35:16,pay-service,Info,"Payment successful, amount:99.9",a7e397f0-b29d-438b-9505-1dc423d59a11,192.168.1.81
+2026-06-03 09:35:15,user-service,Info,"Querying user info, uid:1001",a7e397f0-b29d-438b-9505-1dc423d59a11,192.168.1.81
+2026-06-03 09:35:15,order-service,Info,"Order created successfully, orderId:ORD001",a7e397f0-b29d-438b-9505-1dc423d59a11,192.168.1.81
+2026-06-03 09:35:14,gateway-service,Info,"Request received, routing to auth-service",a7e397f0-b29d-438b-9505-1dc423d59a11,192.168.1.81
+2026-06-03 09:35:14,auth-service,Info,"User authentication successful, uid:1001",a7e397f0-b29d-438b-9505-1dc423d59a11,192.168.1.81
+2026-06-03 09:18:40,auth-service,Info,"User authentication successful, uid:1002",82451aae-4fd4-4c53-8b04-1fa8c7c628ba,192.168.1.52
+2026-06-03 09:18:40,user-service,Info,"Querying user info, uid:1002",82451aae-4fd4-4c53-8b04-1fa8c7c628ba,192.168.1.52
+2026-06-03 09:18:40,order-service,Error,Order creation failed: database connection timeout,82451aae-4fd4-4c53-8b04-1fa8c7c628ba,192.168.1.52
+2026-06-03 09:18:40,order-service,Warn,Retrying order creation...,82451aae-4fd4-4c53-8b04-1fa8c7c628ba,192.168.1.52
+2026-06-03 09:18:40,order-service,Error,"Failed again, error logged",82451aae-4fd4-4c53-8b04-1fa8c7c628ba,192.168.1.52
+2026-06-03 09:18:40,notify-service,Warn,"Order creation failed, notifying user",82451aae-4fd4-4c53-8b04-1fa8c7c628ba,192.168.1.52
+2026-06-03 09:18:39,gateway-service,Info,"Request received, routing to auth-service",82451aae-4fd4-4c53-8b04-1fa8c7c628ba,192.168.1.52
+2026-06-03 08:41:39,cart-service,Info,Cart cleared,425f5bb3-36ef-4af9-9851-8fd536f330d8,192.168.1.141
+2026-06-03 08:41:39,notify-service,Info,Sending order notification,425f5bb3-36ef-4af9-9851-8fd536f330d8,192.168.1.141
+2026-06-03 08:41:38,goods-service,Info,Inventory deduction successful,425f5bb3-36ef-4af9-9851-8fd536f330d8,192.168.1.141
+2026-06-03 08:41:38,pay-service,Info,"Payment successful, amount:99.9",425f5bb3-36ef-4af9-9851-8fd536f330d8,192.168.1.141
+2026-06-03 08:41:37,order-service,Info,"Order created successfully, orderId:ORD001",425f5bb3-36ef-4af9-9851-8fd536f330d8,192.168.1.141
+2026-06-03 08:41:36,auth-service,Info,"User authentication successful, uid:1001",425f5bb3-36ef-4af9-9851-8fd536f330d8,192.168.1.141
+2026-06-03 08:41:36,user-service,Info,"Querying user info, uid:1001",425f5bb3-36ef-4af9-9851-8fd536f330d8,192.168.1.141
+2026-06-03 08:41:35,gateway-service,Info,"Request received, routing to auth-service",425f5bb3-36ef-4af9-9851-8fd536f330d8,192.168.1.141
+2026-06-03 08:12:56,goods-service,Warn,Inventory rollback,3dd13b5b-2c1e-44c1-8168-8cce3746a44e,192.168.1.229
+2026-06-03 08:12:56,notify-service,Warn,"Payment failed, notifying user",3dd13b5b-2c1e-44c1-8168-8cce3746a44e,192.168.1.229
+2026-06-03 08:12:55,goods-service,Info,Inventory deduction successful,3dd13b5b-2c1e-44c1-8168-8cce3746a44e,192.168.1.229
+2026-06-03 08:12:55,pay-service,Error,Third-party payment API call failed: connection timeout,3dd13b5b-2c1e-44c1-8168-8cce3746a44e,192.168.1.229
+2026-06-03 08:12:55,pay-service,Warn,Retrying payment...,3dd13b5b-2c1e-44c1-8168-8cce3746a44e,192.168.1.229
+2026-06-03 08:12:55,pay-service,Error,"Retry failed, order rolled back",3dd13b5b-2c1e-44c1-8168-8cce3746a44e,192.168.1.229
+2026-06-03 08:12:54,gateway-service,Info,"Request received, routing to auth-service",3dd13b5b-2c1e-44c1-8168-8cce3746a44e,192.168.1.229
+2026-06-03 08:12:54,auth-service,Info,"User authentication successful, uid:1003",3dd13b5b-2c1e-44c1-8168-8cce3746a44e,192.168.1.229
+2026-06-03 08:12:54,user-service,Info,"Querying user info, uid:1003",3dd13b5b-2c1e-44c1-8168-8cce3746a44e,192.168.1.229
+2026-06-03 08:12:54,order-service,Info,"Order created successfully, orderId:ORD003",3dd13b5b-2c1e-44c1-8168-8cce3746a44e,192.168.1.229
+2026-06-03 07:51:40,notify-service,Warn,"Order creation failed, notifying user",9eaa3265-d291-4603-a520-1eb1ba870612,192.168.1.116
+2026-06-03 07:51:39,user-service,Info,"Querying user info, uid:1002",9eaa3265-d291-4603-a520-1eb1ba870612,192.168.1.116
+2026-06-03 07:51:39,order-service,Error,Order creation failed: database connection timeout,9eaa3265-d291-4603-a520-1eb1ba870612,192.168.1.116
+2026-06-03 07:51:39,order-service,Warn,Retrying order creation...,9eaa3265-d291-4603-a520-1eb1ba870612,192.168.1.116
+2026-06-03 07:51:39,order-service,Error,"Failed again, error logged",9eaa3265-d291-4603-a520-1eb1ba870612,192.168.1.116
+2026-06-03 07:51:38,gateway-service,Info,"Request received, routing to auth-service",9eaa3265-d291-4603-a520-1eb1ba870612,192.168.1.116
+2026-06-03 07:51:38,auth-service,Info,"User authentication successful, uid:1002",9eaa3265-d291-4603-a520-1eb1ba870612,192.168.1.116
+2026-06-03 07:41:34,notify-service,Info,Sending order notification,e49f99ce-c045-435d-96aa-6e1c2cd08c04,192.168.1.173
+2026-06-03 07:41:33,pay-service,Info,"Payment successful, amount:99.9",e49f99ce-c045-435d-96aa-6e1c2cd08c04,192.168.1.173
+2026-06-03 07:41:33,cart-service,Info,Cart cleared,e49f99ce-c045-435d-96aa-6e1c2cd08c04,192.168.1.173
+2026-06-03 07:41:32,order-service,Info,"Order created successfully, orderId:ORD001",e49f99ce-c045-435d-96aa-6e1c2cd08c04,192.168.1.173
+2026-06-03 07:41:32,goods-service,Info,Inventory deduction successful,e49f99ce-c045-435d-96aa-6e1c2cd08c04,192.168.1.173
+2026-06-03 07:41:31,auth-service,Info,"User authentication successful, uid:1001",e49f99ce-c045-435d-96aa-6e1c2cd08c04,192.168.1.173
+2026-06-03 07:41:31,user-service,Info,"Querying user info, uid:1001",e49f99ce-c045-435d-96aa-6e1c2cd08c04,192.168.1.173
+2026-06-03 07:41:30,gateway-service,Info,"Request received, routing to auth-service",e49f99ce-c045-435d-96aa-6e1c2cd08c04,192.168.1.173
+2026-06-03 07:17:47,notify-service,Warn,"Order creation failed, notifying user",61899cab-b8c7-4776-bb1a-09174f2e3292,192.168.1.56
+2026-06-03 07:17:46,order-service,Error,"Failed again, error logged",61899cab-b8c7-4776-bb1a-09174f2e3292,192.168.1.56
+2026-06-03 07:17:45,order-service,Error,Order creation failed: database connection timeout,61899cab-b8c7-4776-bb1a-09174f2e3292,192.168.1.56
+2026-06-03 07:17:45,order-service,Warn,Retrying order creation...,61899cab-b8c7-4776-bb1a-09174f2e3292,192.168.1.56
+2026-06-03 07:17:44,auth-service,Info,"User authentication successful, uid:1002",61899cab-b8c7-4776-bb1a-09174f2e3292,192.168.1.56
+2026-06-03 07:17:44,user-service,Info,"Querying user info, uid:1002",61899cab-b8c7-4776-bb1a-09174f2e3292,192.168.1.56
+2026-06-03 07:17:43,gateway-service,Info,"Request received, routing to auth-service",61899cab-b8c7-4776-bb1a-09174f2e3292,192.168.1.56
+2026-06-03 07:06:06,auth-service,Info,"User authentication successful, uid:1003",407b10cb-a4cf-4b00-ad6e-3442b0f663a6,192.168.1.26
+2026-06-03 07:06:06,user-service,Info,"Querying user info, uid:1003",407b10cb-a4cf-4b00-ad6e-3442b0f663a6,192.168.1.26
+2026-06-03 07:06:06,order-service,Info,"Order created successfully, orderId:ORD003",407b10cb-a4cf-4b00-ad6e-3442b0f663a6,192.168.1.26
+2026-06-03 07:06:06,goods-service,Info,Inventory deduction successful,407b10cb-a4cf-4b00-ad6e-3442b0f663a6,192.168.1.26
+2026-06-03 07:06:06,pay-service,Error,Third-party payment API call failed: connection timeout,407b10cb-a4cf-4b00-ad6e-3442b0f663a6,192.168.1.26
+2026-06-03 07:06:06,pay-service,Warn,Retrying payment...,407b10cb-a4cf-4b00-ad6e-3442b0f663a6,192.168.1.26
+2026-06-03 07:06:06,pay-service,Error,"Retry failed, order rolled back",407b10cb-a4cf-4b00-ad6e-3442b0f663a6,192.168.1.26
+2026-06-03 07:06:06,goods-service,Warn,Inventory rollback,407b10cb-a4cf-4b00-ad6e-3442b0f663a6,192.168.1.26
+2026-06-03 07:06:06,notify-service,Warn,"Payment failed, notifying user",407b10cb-a4cf-4b00-ad6e-3442b0f663a6,192.168.1.26
+2026-06-03 07:06:06,notify-service,Warn,"Order creation failed, notifying user",0d8eec79-1e43-49c4-9ae2-eab76b0e962e,192.168.1.169
+2026-06-03 07:06:05,gateway-service,Info,"Request received, routing to auth-service",407b10cb-a4cf-4b00-ad6e-3442b0f663a6,192.168.1.26
+2026-06-03 07:06:05,order-service,Warn,Retrying order creation...,0d8eec79-1e43-49c4-9ae2-eab76b0e962e,192.168.1.169
+2026-06-03 07:06:05,order-service,Error,"Failed again, error logged",0d8eec79-1e43-49c4-9ae2-eab76b0e962e,192.168.1.169
+2026-06-03 07:06:04,auth-service,Info,"User authentication successful, uid:1002",0d8eec79-1e43-49c4-9ae2-eab76b0e962e,192.168.1.169
+2026-06-03 07:06:04,user-service,Info,"Querying user info, uid:1002",0d8eec79-1e43-49c4-9ae2-eab76b0e962e,192.168.1.169
+2026-06-03 07:06:04,order-service,Error,Order creation failed: database connection timeout,0d8eec79-1e43-49c4-9ae2-eab76b0e962e,192.168.1.169
+2026-06-03 07:06:03,gateway-service,Info,"Request received, routing to auth-service",0d8eec79-1e43-49c4-9ae2-eab76b0e962e,192.168.1.169
+2026-06-03 06:19:57,order-service,Error,Order creation failed: database connection timeout,c08bdef3-8be0-402a-90be-4ec1faa5b080,192.168.1.60
+2026-06-03 06:19:57,order-service,Warn,Retrying order creation...,c08bdef3-8be0-402a-90be-4ec1faa5b080,192.168.1.60
+2026-06-03 06:19:57,order-service,Error,"Failed again, error logged",c08bdef3-8be0-402a-90be-4ec1faa5b080,192.168.1.60
+2026-06-03 06:19:57,notify-service,Warn,"Order creation failed, notifying user",c08bdef3-8be0-402a-90be-4ec1faa5b080,192.168.1.60
+2026-06-03 06:19:56,gateway-service,Info,"Request received, routing to auth-service",c08bdef3-8be0-402a-90be-4ec1faa5b080,192.168.1.60
+2026-06-03 06:19:56,auth-service,Info,"User authentication successful, uid:1002",c08bdef3-8be0-402a-90be-4ec1faa5b080,192.168.1.60
+2026-06-03 06:19:56,user-service,Info,"Querying user info, uid:1002",c08bdef3-8be0-402a-90be-4ec1faa5b080,192.168.1.60
+2026-06-03 06:06:08,notify-service,Warn,"Payment failed, notifying user",ec679e28-48cb-4c97-96bf-358e6110c444,192.168.1.42
+2026-06-03 06:06:07,pay-service,Warn,Retrying payment...,ec679e28-48cb-4c97-96bf-358e6110c444,192.168.1.42
+2026-06-03 06:06:07,pay-service,Error,"Retry failed, order rolled back",ec679e28-48cb-4c97-96bf-358e6110c444,192.168.1.42
+2026-06-03 06:06:07,goods-service,Warn,Inventory rollback,ec679e28-48cb-4c97-96bf-358e6110c444,192.168.1.42
+2026-06-03 06:06:06,order-service,Info,"Order created successfully, orderId:ORD003",ec679e28-48cb-4c97-96bf-358e6110c444,192.168.1.42
+2026-06-03 06:06:06,goods-service,Info,Inventory deduction successful,ec679e28-48cb-4c97-96bf-358e6110c444,192.168.1.42
+2026-06-03 06:06:06,pay-service,Error,Third-party payment API call failed: connection timeout,ec679e28-48cb-4c97-96bf-358e6110c444,192.168.1.42
+2026-06-03 06:06:05,auth-service,Info,"User authentication successful, uid:1003",ec679e28-48cb-4c97-96bf-358e6110c444,192.168.1.42
+2026-06-03 06:06:05,user-service,Info,"Querying user info, uid:1003",ec679e28-48cb-4c97-96bf-358e6110c444,192.168.1.42
+2026-06-03 06:06:04,gateway-service,Info,"Request received, routing to auth-service",ec679e28-48cb-4c97-96bf-358e6110c444,192.168.1.42
+2026-06-03 06:01:38,pay-service,Info,"Payment successful, amount:99.9",61ede609-f9f8-47dc-8275-a3a9a3061bc4,192.168.1.19
+2026-06-03 06:01:38,cart-service,Info,Cart cleared,61ede609-f9f8-47dc-8275-a3a9a3061bc4,192.168.1.19
+2026-06-03 06:01:38,notify-service,Info,Sending order notification,61ede609-f9f8-47dc-8275-a3a9a3061bc4,192.168.1.19
+2026-06-03 06:01:37,user-service,Info,"Querying user info, uid:1001",61ede609-f9f8-47dc-8275-a3a9a3061bc4,192.168.1.19
+2026-06-03 06:01:37,order-service,Info,"Order created successfully, orderId:ORD001",61ede609-f9f8-47dc-8275-a3a9a3061bc4,192.168.1.19
+2026-06-03 06:01:37,goods-service,Info,Inventory deduction successful,61ede609-f9f8-47dc-8275-a3a9a3061bc4,192.168.1.19
+2026-06-03 06:01:36,gateway-service,Info,"Request received, routing to auth-service",61ede609-f9f8-47dc-8275-a3a9a3061bc4,192.168.1.19
+2026-06-03 06:01:36,auth-service,Info,"User authentication successful, uid:1001",61ede609-f9f8-47dc-8275-a3a9a3061bc4,192.168.1.19
+2026-06-03 05:57:02,notify-service,Warn,"Order creation failed, notifying user",d9f083c9-bb9d-4f6e-bd7d-532ca26d026d,192.168.1.213
+2026-06-03 05:57:01,order-service,Error,Order creation failed: database connection timeout,d9f083c9-bb9d-4f6e-bd7d-532ca26d026d,192.168.1.213
+2026-06-03 05:57:01,order-service,Warn,Retrying order creation...,d9f083c9-bb9d-4f6e-bd7d-532ca26d026d,192.168.1.213
+2026-06-03 05:57:01,order-service,Error,"Failed again, error logged",d9f083c9-bb9d-4f6e-bd7d-532ca26d026d,192.168.1.213
+2026-06-03 05:57:00,gateway-service,Info,"Request received, routing to auth-service",d9f083c9-bb9d-4f6e-bd7d-532ca26d026d,192.168.1.213
+2026-06-03 05:57:00,auth-service,Info,"User authentication successful, uid:1002",d9f083c9-bb9d-4f6e-bd7d-532ca26d026d,192.168.1.213
+2026-06-03 05:57:00,user-service,Info,"Querying user info, uid:1002",d9f083c9-bb9d-4f6e-bd7d-532ca26d026d,192.168.1.213
+2026-06-03 05:16:55,notify-service,Warn,"Order creation failed, notifying user",13551bb3-622f-4fff-97f9-eba49956b393,192.168.1.163
+2026-06-03 05:16:54,gateway-service,Info,"Request received, routing to auth-service",13551bb3-622f-4fff-97f9-eba49956b393,192.168.1.163
+2026-06-03 05:16:54,auth-service,Info,"User authentication successful, uid:1002",13551bb3-622f-4fff-97f9-eba49956b393,192.168.1.163
+2026-06-03 05:16:54,user-service,Info,"Querying user info, uid:1002",13551bb3-622f-4fff-97f9-eba49956b393,192.168.1.163
+2026-06-03 05:16:54,order-service,Error,Order creation failed: database connection timeout,13551bb3-622f-4fff-97f9-eba49956b393,192.168.1.163
+2026-06-03 05:16:54,order-service,Warn,Retrying order creation...,13551bb3-622f-4fff-97f9-eba49956b393,192.168.1.163
+2026-06-03 05:16:54,order-service,Error,"Failed again, error logged",13551bb3-622f-4fff-97f9-eba49956b393,192.168.1.163
+2026-06-03 05:09:09,order-service,Info,"Order created successfully, orderId:ORD001",0e4c05b9-e37e-4a14-991b-398c79c19a16,192.168.1.223
+2026-06-03 05:09:09,goods-service,Info,Inventory deduction successful,0e4c05b9-e37e-4a14-991b-398c79c19a16,192.168.1.223
+2026-06-03 05:09:09,pay-service,Info,"Payment successful, amount:99.9",0e4c05b9-e37e-4a14-991b-398c79c19a16,192.168.1.223
+2026-06-03 05:09:09,cart-service,Info,Cart cleared,0e4c05b9-e37e-4a14-991b-398c79c19a16,192.168.1.223
+2026-06-03 05:09:09,notify-service,Info,Sending order notification,0e4c05b9-e37e-4a14-991b-398c79c19a16,192.168.1.223
+2026-06-03 05:09:08,gateway-service,Info,"Request received, routing to auth-service",0e4c05b9-e37e-4a14-991b-398c79c19a16,192.168.1.223
+2026-06-03 05:09:08,auth-service,Info,"User authentication successful, uid:1001",0e4c05b9-e37e-4a14-991b-398c79c19a16,192.168.1.223
+2026-06-03 05:09:08,user-service,Info,"Querying user info, uid:1001",0e4c05b9-e37e-4a14-991b-398c79c19a16,192.168.1.223
+2026-06-03 04:54:43,cart-service,Info,Cart cleared,3551eabb-d36f-48f2-8c3d-d5e25c76bedf,192.168.1.167
+2026-06-03 04:54:43,notify-service,Info,Sending order notification,3551eabb-d36f-48f2-8c3d-d5e25c76bedf,192.168.1.167
+2026-06-03 04:54:42,order-service,Info,"Order created successfully, orderId:ORD001",3551eabb-d36f-48f2-8c3d-d5e25c76bedf,192.168.1.167
+2026-06-03 04:54:42,goods-service,Info,Inventory deduction successful,3551eabb-d36f-48f2-8c3d-d5e25c76bedf,192.168.1.167
+2026-06-03 04:54:42,pay-service,Info,"Payment successful, amount:99.9",3551eabb-d36f-48f2-8c3d-d5e25c76bedf,192.168.1.167
+2026-06-03 04:54:41,auth-service,Info,"User authentication successful, uid:1001",3551eabb-d36f-48f2-8c3d-d5e25c76bedf,192.168.1.167
+2026-06-03 04:54:41,user-service,Info,"Querying user info, uid:1001",3551eabb-d36f-48f2-8c3d-d5e25c76bedf,192.168.1.167
+2026-06-03 04:54:40,gateway-service,Info,"Request received, routing to auth-service",3551eabb-d36f-48f2-8c3d-d5e25c76bedf,192.168.1.167
+2026-06-03 04:27:40,notify-service,Warn,"Payment failed, notifying user",3ab86ade-e919-4a50-ba68-6896f0387c7f,192.168.1.90
+2026-06-03 04:27:39,pay-service,Warn,Retrying payment...,3ab86ade-e919-4a50-ba68-6896f0387c7f,192.168.1.90
+2026-06-03 04:27:39,pay-service,Error,"Retry failed, order rolled back",3ab86ade-e919-4a50-ba68-6896f0387c7f,192.168.1.90
+2026-06-03 04:27:39,goods-service,Warn,Inventory rollback,3ab86ade-e919-4a50-ba68-6896f0387c7f,192.168.1.90
+2026-06-03 04:27:38,order-service,Info,"Order created successfully, orderId:ORD003",3ab86ade-e919-4a50-ba68-6896f0387c7f,192.168.1.90
+2026-06-03 04:27:38,goods-service,Info,Inventory deduction successful,3ab86ade-e919-4a50-ba68-6896f0387c7f,192.168.1.90
+2026-06-03 04:27:38,pay-service,Error,Third-party payment API call failed: connection timeout,3ab86ade-e919-4a50-ba68-6896f0387c7f,192.168.1.90
+2026-06-03 04:27:37,gateway-service,Info,"Request received, routing to auth-service",3ab86ade-e919-4a50-ba68-6896f0387c7f,192.168.1.90
+2026-06-03 04:27:37,auth-service,Info,"User authentication successful, uid:1003",3ab86ade-e919-4a50-ba68-6896f0387c7f,192.168.1.90
+2026-06-03 04:27:37,user-service,Info,"Querying user info, uid:1003",3ab86ade-e919-4a50-ba68-6896f0387c7f,192.168.1.90
+2026-06-03 03:58:15,goods-service,Warn,Inventory rollback,4b578065-a58f-46f8-995f-15f4710fd6fd,192.168.1.5
+2026-06-03 03:58:15,notify-service,Warn,"Payment failed, notifying user",4b578065-a58f-46f8-995f-15f4710fd6fd,192.168.1.5
+2026-06-03 03:58:14,goods-service,Info,Inventory deduction successful,4b578065-a58f-46f8-995f-15f4710fd6fd,192.168.1.5
+2026-06-03 03:58:14,pay-service,Error,Third-party payment API call failed: connection timeout,4b578065-a58f-46f8-995f-15f4710fd6fd,192.168.1.5
+2026-06-03 03:58:14,pay-service,Warn,Retrying payment...,4b578065-a58f-46f8-995f-15f4710fd6fd,192.168.1.5
+2026-06-03 03:58:14,pay-service,Error,"Retry failed, order rolled back",4b578065-a58f-46f8-995f-15f4710fd6fd,192.168.1.5
+2026-06-03 03:58:13,auth-service,Info,"User authentication successful, uid:1003",4b578065-a58f-46f8-995f-15f4710fd6fd,192.168.1.5
+2026-06-03 03:58:13,user-service,Info,"Querying user info, uid:1003",4b578065-a58f-46f8-995f-15f4710fd6fd,192.168.1.5
+2026-06-03 03:58:13,order-service,Info,"Order created successfully, orderId:ORD003",4b578065-a58f-46f8-995f-15f4710fd6fd,192.168.1.5
+2026-06-03 03:58:12,gateway-service,Info,"Request received, routing to auth-service",4b578065-a58f-46f8-995f-15f4710fd6fd,192.168.1.5
+2026-06-03 03:36:13,order-service,Info,"Order created successfully, orderId:ORD001",56d91715-fa68-4e9e-85d4-d51979b43e51,192.168.1.161
+2026-06-03 03:36:13,goods-service,Info,Inventory deduction successful,56d91715-fa68-4e9e-85d4-d51979b43e51,192.168.1.161
+2026-06-03 03:36:13,pay-service,Info,"Payment successful, amount:99.9",56d91715-fa68-4e9e-85d4-d51979b43e51,192.168.1.161
+2026-06-03 03:36:13,cart-service,Info,Cart cleared,56d91715-fa68-4e9e-85d4-d51979b43e51,192.168.1.161
+2026-06-03 03:36:13,notify-service,Info,Sending order notification,56d91715-fa68-4e9e-85d4-d51979b43e51,192.168.1.161
+2026-06-03 03:36:12,gateway-service,Info,"Request received, routing to auth-service",56d91715-fa68-4e9e-85d4-d51979b43e51,192.168.1.161
+2026-06-03 03:36:12,auth-service,Info,"User authentication successful, uid:1001",56d91715-fa68-4e9e-85d4-d51979b43e51,192.168.1.161
+2026-06-03 03:36:12,user-service,Info,"Querying user info, uid:1001",56d91715-fa68-4e9e-85d4-d51979b43e51,192.168.1.161
+2026-06-03 03:02:00,notify-service,Warn,"Order creation failed, notifying user",2e189779-29b5-4a7e-b5f9-2f7c9123f9c7,192.168.1.251
+2026-06-03 03:01:59,order-service,Warn,Retrying order creation...,2e189779-29b5-4a7e-b5f9-2f7c9123f9c7,192.168.1.251
+2026-06-03 03:01:59,order-service,Error,"Failed again, error logged",2e189779-29b5-4a7e-b5f9-2f7c9123f9c7,192.168.1.251
+2026-06-03 03:01:58,user-service,Info,"Querying user info, uid:1002",2e189779-29b5-4a7e-b5f9-2f7c9123f9c7,192.168.1.251
+2026-06-03 03:01:58,order-service,Error,Order creation failed: database connection timeout,2e189779-29b5-4a7e-b5f9-2f7c9123f9c7,192.168.1.251
+2026-06-03 03:01:57,gateway-service,Info,"Request received, routing to auth-service",2e189779-29b5-4a7e-b5f9-2f7c9123f9c7,192.168.1.251
+2026-06-03 03:01:57,auth-service,Info,"User authentication successful, uid:1002",2e189779-29b5-4a7e-b5f9-2f7c9123f9c7,192.168.1.251
+2026-06-03 02:07:59,notify-service,Warn,"Payment failed, notifying user",bb89d2cc-9ded-4410-bf22-cfe6a48e53c5,192.168.1.9
+2026-06-03 02:07:58,pay-service,Error,Third-party payment API call failed: connection timeout,bb89d2cc-9ded-4410-bf22-cfe6a48e53c5,192.168.1.9
+2026-06-03 02:07:58,pay-service,Warn,Retrying payment...,bb89d2cc-9ded-4410-bf22-cfe6a48e53c5,192.168.1.9
+2026-06-03 02:07:58,pay-service,Error,"Retry failed, order rolled back",bb89d2cc-9ded-4410-bf22-cfe6a48e53c5,192.168.1.9
+2026-06-03 02:07:58,goods-service,Warn,Inventory rollback,bb89d2cc-9ded-4410-bf22-cfe6a48e53c5,192.168.1.9
+2026-06-03 02:07:57,gateway-service,Info,"Request received, routing to auth-service",bb89d2cc-9ded-4410-bf22-cfe6a48e53c5,192.168.1.9
+2026-06-03 02:07:57,auth-service,Info,"User authentication successful, uid:1003",bb89d2cc-9ded-4410-bf22-cfe6a48e53c5,192.168.1.9
+2026-06-03 02:07:57,user-service,Info,"Querying user info, uid:1003",bb89d2cc-9ded-4410-bf22-cfe6a48e53c5,192.168.1.9
+2026-06-03 02:07:57,order-service,Info,"Order created successfully, orderId:ORD003",bb89d2cc-9ded-4410-bf22-cfe6a48e53c5,192.168.1.9
+2026-06-03 02:07:57,goods-service,Info,Inventory deduction successful,bb89d2cc-9ded-4410-bf22-cfe6a48e53c5,192.168.1.9
+2026-06-03 01:18:37,cart-service,Info,Cart cleared,36bf38ed-6baa-4b9a-be27-de3f8e5fcdcc,192.168.1.179
+2026-06-03 01:18:37,notify-service,Info,Sending order notification,36bf38ed-6baa-4b9a-be27-de3f8e5fcdcc,192.168.1.179
+2026-06-03 01:18:36,pay-service,Info,"Payment successful, amount:99.9",36bf38ed-6baa-4b9a-be27-de3f8e5fcdcc,192.168.1.179
+2026-06-03 01:18:35,order-service,Info,"Order created successfully, orderId:ORD001",36bf38ed-6baa-4b9a-be27-de3f8e5fcdcc,192.168.1.179
+2026-06-03 01:18:35,goods-service,Info,Inventory deduction successful,36bf38ed-6baa-4b9a-be27-de3f8e5fcdcc,192.168.1.179
+2026-06-03 01:18:34,auth-service,Info,"User authentication successful, uid:1001",36bf38ed-6baa-4b9a-be27-de3f8e5fcdcc,192.168.1.179
+2026-06-03 01:18:34,user-service,Info,"Querying user info, uid:1001",36bf38ed-6baa-4b9a-be27-de3f8e5fcdcc,192.168.1.179
+2026-06-03 01:18:33,gateway-service,Info,"Request received, routing to auth-service",36bf38ed-6baa-4b9a-be27-de3f8e5fcdcc,192.168.1.179
+2026-06-02 23:17:47,cart-service,Info,Cart cleared,2d43fabc-bdec-4e4f-8776-8211f98d6ca5,192.168.1.152
+2026-06-02 23:17:47,notify-service,Info,Sending order notification,2d43fabc-bdec-4e4f-8776-8211f98d6ca5,192.168.1.152
+2026-06-02 23:17:46,order-service,Info,"Order created successfully, orderId:ORD001",2d43fabc-bdec-4e4f-8776-8211f98d6ca5,192.168.1.152
+2026-06-02 23:17:46,goods-service,Info,Inventory deduction successful,2d43fabc-bdec-4e4f-8776-8211f98d6ca5,192.168.1.152
+2026-06-02 23:17:46,pay-service,Info,"Payment successful, amount:99.9",2d43fabc-bdec-4e4f-8776-8211f98d6ca5,192.168.1.152
+2026-06-02 23:17:45,gateway-service,Info,"Request received, routing to auth-service",2d43fabc-bdec-4e4f-8776-8211f98d6ca5,192.168.1.152
+2026-06-02 23:17:45,auth-service,Info,"User authentication successful, uid:1001",2d43fabc-bdec-4e4f-8776-8211f98d6ca5,192.168.1.152
+2026-06-02 23:17:45,user-service,Info,"Querying user info, uid:1001",2d43fabc-bdec-4e4f-8776-8211f98d6ca5,192.168.1.152
+2026-06-02 22:06:37,order-service,Error,"Failed again, error logged",945e4311-1cb9-4beb-a29b-79360ee07d37,192.168.1.52
+2026-06-02 22:06:37,notify-service,Warn,"Order creation failed, notifying user",945e4311-1cb9-4beb-a29b-79360ee07d37,192.168.1.52
+2026-06-02 22:06:36,gateway-service,Info,"Request received, routing to auth-service",945e4311-1cb9-4beb-a29b-79360ee07d37,192.168.1.52
+2026-06-02 22:06:36,auth-service,Info,"User authentication successful, uid:1002",945e4311-1cb9-4beb-a29b-79360ee07d37,192.168.1.52
+2026-06-02 22:06:36,user-service,Info,"Querying user info, uid:1002",945e4311-1cb9-4beb-a29b-79360ee07d37,192.168.1.52
+2026-06-02 22:06:36,order-service,Error,Order creation failed: database connection timeout,945e4311-1cb9-4beb-a29b-79360ee07d37,192.168.1.52
+2026-06-02 22:06:36,order-service,Warn,Retrying order creation...,945e4311-1cb9-4beb-a29b-79360ee07d37,192.168.1.52
+2026-06-02 21:04:46,user-service,Info,"Querying user info, uid:1002",a2a9f52c-be42-426b-b7ed-3ab4e7517811,192.168.1.88
+2026-06-02 21:04:46,order-service,Error,Order creation failed: database connection timeout,a2a9f52c-be42-426b-b7ed-3ab4e7517811,192.168.1.88
+2026-06-02 21:04:46,order-service,Warn,Retrying order creation...,a2a9f52c-be42-426b-b7ed-3ab4e7517811,192.168.1.88
+2026-06-02 21:04:46,order-service,Error,"Failed again, error logged",a2a9f52c-be42-426b-b7ed-3ab4e7517811,192.168.1.88
+2026-06-02 21:04:46,notify-service,Warn,"Order creation failed, notifying user",a2a9f52c-be42-426b-b7ed-3ab4e7517811,192.168.1.88
+2026-06-02 21:04:45,gateway-service,Info,"Request received, routing to auth-service",a2a9f52c-be42-426b-b7ed-3ab4e7517811,192.168.1.88
+2026-06-02 21:04:45,auth-service,Info,"User authentication successful, uid:1002",a2a9f52c-be42-426b-b7ed-3ab4e7517811,192.168.1.88
+2026-06-02 20:43:42,notify-service,Info,Sending order notification,639ef5ca-bbca-4410-934d-a3698e3716cc,192.168.1.184
+2026-06-02 20:43:41,pay-service,Info,"Payment successful, amount:99.9",639ef5ca-bbca-4410-934d-a3698e3716cc,192.168.1.184
+2026-06-02 20:43:41,cart-service,Info,Cart cleared,639ef5ca-bbca-4410-934d-a3698e3716cc,192.168.1.184
+2026-06-02 20:43:40,order-service,Info,"Order created successfully, orderId:ORD001",639ef5ca-bbca-4410-934d-a3698e3716cc,192.168.1.184
+2026-06-02 20:43:40,goods-service,Info,Inventory deduction successful,639ef5ca-bbca-4410-934d-a3698e3716cc,192.168.1.184
+2026-06-02 20:43:39,auth-service,Info,"User authentication successful, uid:1001",639ef5ca-bbca-4410-934d-a3698e3716cc,192.168.1.184
+2026-06-02 20:43:39,user-service,Info,"Querying user info, uid:1001",639ef5ca-bbca-4410-934d-a3698e3716cc,192.168.1.184
+2026-06-02 20:43:38,gateway-service,Info,"Request received, routing to auth-service",639ef5ca-bbca-4410-934d-a3698e3716cc,192.168.1.184
+2026-06-02 19:52:33,order-service,Error,"Failed again, error logged",b7559ebd-4a8b-49c3-8e87-094216821428,192.168.1.36
+2026-06-02 19:52:33,notify-service,Warn,"Order creation failed, notifying user",b7559ebd-4a8b-49c3-8e87-094216821428,192.168.1.36
+2026-06-02 19:52:32,order-service,Error,Order creation failed: database connection timeout,b7559ebd-4a8b-49c3-8e87-094216821428,192.168.1.36
+2026-06-02 19:52:32,order-service,Warn,Retrying order creation...,b7559ebd-4a8b-49c3-8e87-094216821428,192.168.1.36
+2026-06-02 19:52:31,auth-service,Info,"User authentication successful, uid:1002",b7559ebd-4a8b-49c3-8e87-094216821428,192.168.1.36
+2026-06-02 19:52:31,user-service,Info,"Querying user info, uid:1002",b7559ebd-4a8b-49c3-8e87-094216821428,192.168.1.36
+2026-06-02 19:52:30,gateway-service,Info,"Request received, routing to auth-service",b7559ebd-4a8b-49c3-8e87-094216821428,192.168.1.36
+2026-06-02 19:41:50,notify-service,Info,Sending order notification,6d6bee51-d28a-4c21-ba68-709a763c6217,192.168.1.181
+2026-06-02 19:41:49,pay-service,Info,"Payment successful, amount:99.9",6d6bee51-d28a-4c21-ba68-709a763c6217,192.168.1.181
+2026-06-02 19:41:49,cart-service,Info,Cart cleared,6d6bee51-d28a-4c21-ba68-709a763c6217,192.168.1.181
+2026-06-02 19:41:48,order-service,Info,"Order created successfully, orderId:ORD001",6d6bee51-d28a-4c21-ba68-709a763c6217,192.168.1.181
+2026-06-02 19:41:48,goods-service,Info,Inventory deduction successful,6d6bee51-d28a-4c21-ba68-709a763c6217,192.168.1.181
+2026-06-02 19:41:47,gateway-service,Info,"Request received, routing to auth-service",6d6bee51-d28a-4c21-ba68-709a763c6217,192.168.1.181
+2026-06-02 19:41:47,auth-service,Info,"User authentication successful, uid:1001",6d6bee51-d28a-4c21-ba68-709a763c6217,192.168.1.181
+2026-06-02 19:41:47,user-service,Info,"Querying user info, uid:1001",6d6bee51-d28a-4c21-ba68-709a763c6217,192.168.1.181
+2026-06-02 19:39:15,goods-service,Warn,Inventory rollback,c6c0b5bc-bc69-493c-a0a9-033c91f3f66a,192.168.1.75
+2026-06-02 19:39:15,notify-service,Warn,"Payment failed, notifying user",c6c0b5bc-bc69-493c-a0a9-033c91f3f66a,192.168.1.75
+2026-06-02 19:39:14,pay-service,Warn,Retrying payment...,c6c0b5bc-bc69-493c-a0a9-033c91f3f66a,192.168.1.75
+2026-06-02 19:39:14,pay-service,Error,"Retry failed, order rolled back",c6c0b5bc-bc69-493c-a0a9-033c91f3f66a,192.168.1.75
+2026-06-02 19:39:13,goods-service,Info,Inventory deduction successful,c6c0b5bc-bc69-493c-a0a9-033c91f3f66a,192.168.1.75
+2026-06-02 19:39:13,pay-service,Error,Third-party payment API call failed: connection timeout,c6c0b5bc-bc69-493c-a0a9-033c91f3f66a,192.168.1.75
+2026-06-02 19:39:12,user-service,Info,"Querying user info, uid:1003",c6c0b5bc-bc69-493c-a0a9-033c91f3f66a,192.168.1.75
+2026-06-02 19:39:12,order-service,Info,"Order created successfully, orderId:ORD003",c6c0b5bc-bc69-493c-a0a9-033c91f3f66a,192.168.1.75
+2026-06-02 19:39:11,gateway-service,Info,"Request received, routing to auth-service",c6c0b5bc-bc69-493c-a0a9-033c91f3f66a,192.168.1.75
+2026-06-02 19:39:11,auth-service,Info,"User authentication successful, uid:1003",c6c0b5bc-bc69-493c-a0a9-033c91f3f66a,192.168.1.75
+2026-06-02 19:32:34,order-service,Warn,Retrying order creation...,d187cd87-0255-46fc-95b3-e86479966776,192.168.1.119
+2026-06-02 19:32:34,order-service,Error,"Failed again, error logged",d187cd87-0255-46fc-95b3-e86479966776,192.168.1.119
+2026-06-02 19:32:34,notify-service,Warn,"Order creation failed, notifying user",d187cd87-0255-46fc-95b3-e86479966776,192.168.1.119
+2026-06-02 19:32:33,gateway-service,Info,"Request received, routing to auth-service",d187cd87-0255-46fc-95b3-e86479966776,192.168.1.119
+2026-06-02 19:32:33,auth-service,Info,"User authentication successful, uid:1002",d187cd87-0255-46fc-95b3-e86479966776,192.168.1.119
+2026-06-02 19:32:33,user-service,Info,"Querying user info, uid:1002",d187cd87-0255-46fc-95b3-e86479966776,192.168.1.119
+2026-06-02 19:32:33,order-service,Error,Order creation failed: database connection timeout,d187cd87-0255-46fc-95b3-e86479966776,192.168.1.119
+2026-06-02 19:21:41,order-service,Warn,Retrying order creation...,8255bd20-b696-4c1e-baca-8e1351c49379,192.168.1.185
+2026-06-02 19:21:41,order-service,Error,"Failed again, error logged",8255bd20-b696-4c1e-baca-8e1351c49379,192.168.1.185
+2026-06-02 19:21:41,notify-service,Warn,"Order creation failed, notifying user",8255bd20-b696-4c1e-baca-8e1351c49379,192.168.1.185
+2026-06-02 19:21:40,gateway-service,Info,"Request received, routing to auth-service",8255bd20-b696-4c1e-baca-8e1351c49379,192.168.1.185
+2026-06-02 19:21:40,auth-service,Info,"User authentication successful, uid:1002",8255bd20-b696-4c1e-baca-8e1351c49379,192.168.1.185
+2026-06-02 19:21:40,user-service,Info,"Querying user info, uid:1002",8255bd20-b696-4c1e-baca-8e1351c49379,192.168.1.185
+2026-06-02 19:21:40,order-service,Error,Order creation failed: database connection timeout,8255bd20-b696-4c1e-baca-8e1351c49379,192.168.1.185
+2026-06-02 18:51:30,cart-service,Info,Cart cleared,40d04d19-49b0-42de-93cc-9bea8c3c23e4,192.168.1.111
+2026-06-02 18:51:30,notify-service,Info,Sending order notification,40d04d19-49b0-42de-93cc-9bea8c3c23e4,192.168.1.111
+2026-06-02 18:51:29,user-service,Info,"Querying user info, uid:1001",40d04d19-49b0-42de-93cc-9bea8c3c23e4,192.168.1.111
+2026-06-02 18:51:29,order-service,Info,"Order created successfully, orderId:ORD001",40d04d19-49b0-42de-93cc-9bea8c3c23e4,192.168.1.111
+2026-06-02 18:51:29,goods-service,Info,Inventory deduction successful,40d04d19-49b0-42de-93cc-9bea8c3c23e4,192.168.1.111
+2026-06-02 18:51:29,pay-service,Info,"Payment successful, amount:99.9",40d04d19-49b0-42de-93cc-9bea8c3c23e4,192.168.1.111
+2026-06-02 18:51:28,gateway-service,Info,"Request received, routing to auth-service",40d04d19-49b0-42de-93cc-9bea8c3c23e4,192.168.1.111
+2026-06-02 18:51:28,auth-service,Info,"User authentication successful, uid:1001",40d04d19-49b0-42de-93cc-9bea8c3c23e4,192.168.1.111
+2026-06-02 17:11:27,goods-service,Warn,Inventory rollback,7e6f6d44-c233-4cbe-b68e-69ffbe395753,192.168.1.239
+2026-06-02 17:11:27,notify-service,Warn,"Payment failed, notifying user",7e6f6d44-c233-4cbe-b68e-69ffbe395753,192.168.1.239
+2026-06-02 17:11:26,pay-service,Warn,Retrying payment...,7e6f6d44-c233-4cbe-b68e-69ffbe395753,192.168.1.239
+2026-06-02 17:11:26,pay-service,Error,"Retry failed, order rolled back",7e6f6d44-c233-4cbe-b68e-69ffbe395753,192.168.1.239
+2026-06-02 17:11:25,goods-service,Info,Inventory deduction successful,7e6f6d44-c233-4cbe-b68e-69ffbe395753,192.168.1.239
+2026-06-02 17:11:25,pay-service,Error,Third-party payment API call failed: connection timeout,7e6f6d44-c233-4cbe-b68e-69ffbe395753,192.168.1.239
+2026-06-02 17:11:24,user-service,Info,"Querying user info, uid:1003",7e6f6d44-c233-4cbe-b68e-69ffbe395753,192.168.1.239
+2026-06-02 17:11:24,order-service,Info,"Order created successfully, orderId:ORD003",7e6f6d44-c233-4cbe-b68e-69ffbe395753,192.168.1.239
+2026-06-02 17:11:23,gateway-service,Info,"Request received, routing to auth-service",7e6f6d44-c233-4cbe-b68e-69ffbe395753,192.168.1.239
+2026-06-02 17:11:23,auth-service,Info,"User authentication successful, uid:1003",7e6f6d44-c233-4cbe-b68e-69ffbe395753,192.168.1.239
+2026-06-02 16:39:19,pay-service,Warn,Retrying payment...,7e667ea8-0580-459a-b31e-3c5cddbd712a,192.168.1.78
+2026-06-02 16:39:19,pay-service,Error,"Retry failed, order rolled back",7e667ea8-0580-459a-b31e-3c5cddbd712a,192.168.1.78
+2026-06-02 16:39:19,goods-service,Warn,Inventory rollback,7e667ea8-0580-459a-b31e-3c5cddbd712a,192.168.1.78
+2026-06-02 16:39:19,notify-service,Warn,"Payment failed, notifying user",7e667ea8-0580-459a-b31e-3c5cddbd712a,192.168.1.78
+2026-06-02 16:39:18,user-service,Info,"Querying user info, uid:1003",7e667ea8-0580-459a-b31e-3c5cddbd712a,192.168.1.78
+2026-06-02 16:39:18,order-service,Info,"Order created successfully, orderId:ORD003",7e667ea8-0580-459a-b31e-3c5cddbd712a,192.168.1.78
+2026-06-02 16:39:18,goods-service,Info,Inventory deduction successful,7e667ea8-0580-459a-b31e-3c5cddbd712a,192.168.1.78
+2026-06-02 16:39:18,pay-service,Error,Third-party payment API call failed: connection timeout,7e667ea8-0580-459a-b31e-3c5cddbd712a,192.168.1.78
+2026-06-02 16:39:17,gateway-service,Info,"Request received, routing to auth-service",7e667ea8-0580-459a-b31e-3c5cddbd712a,192.168.1.78
+2026-06-02 16:39:17,auth-service,Info,"User authentication successful, uid:1003",7e667ea8-0580-459a-b31e-3c5cddbd712a,192.168.1.78
+2026-06-02 16:05:06,notify-service,Warn,"Order creation failed, notifying user",897e45f0-f1a8-4e6a-8d56-0e1341922b1d,192.168.1.35
+2026-06-02 16:05:05,order-service,Warn,Retrying order creation...,897e45f0-f1a8-4e6a-8d56-0e1341922b1d,192.168.1.35
+2026-06-02 16:05:05,order-service,Error,"Failed again, error logged",897e45f0-f1a8-4e6a-8d56-0e1341922b1d,192.168.1.35
+2026-06-02 16:05:04,user-service,Info,"Querying user info, uid:1002",897e45f0-f1a8-4e6a-8d56-0e1341922b1d,192.168.1.35
+2026-06-02 16:05:04,order-service,Error,Order creation failed: database connection timeout,897e45f0-f1a8-4e6a-8d56-0e1341922b1d,192.168.1.35
+2026-06-02 16:05:03,gateway-service,Info,"Request received, routing to auth-service",897e45f0-f1a8-4e6a-8d56-0e1341922b1d,192.168.1.35
+2026-06-02 16:05:03,auth-service,Info,"User authentication successful, uid:1002",897e45f0-f1a8-4e6a-8d56-0e1341922b1d,192.168.1.35
+2026-06-02 15:57:39,gateway-service,Info,"Request received, routing to auth-service",7f8ac445-d167-4bc1-8d1c-ff363734cf78,192.168.1.41
+2026-06-02 15:57:39,auth-service,Info,"User authentication successful, uid:1002",7f8ac445-d167-4bc1-8d1c-ff363734cf78,192.168.1.41
+2026-06-02 15:57:39,user-service,Info,"Querying user info, uid:1002",7f8ac445-d167-4bc1-8d1c-ff363734cf78,192.168.1.41
+2026-06-02 15:57:39,order-service,Error,Order creation failed: database connection timeout,7f8ac445-d167-4bc1-8d1c-ff363734cf78,192.168.1.41
+2026-06-02 15:57:39,order-service,Warn,Retrying order creation...,7f8ac445-d167-4bc1-8d1c-ff363734cf78,192.168.1.41
+2026-06-02 15:57:39,order-service,Error,"Failed again, error logged",7f8ac445-d167-4bc1-8d1c-ff363734cf78,192.168.1.41
+2026-06-02 15:57:39,notify-service,Warn,"Order creation failed, notifying user",7f8ac445-d167-4bc1-8d1c-ff363734cf78,192.168.1.41
+2026-06-02 15:47:13,goods-service,Warn,Inventory rollback,8b6580dd-f250-4e7f-8d4e-e28bd2ec5801,192.168.1.152
+2026-06-02 15:47:13,notify-service,Warn,"Payment failed, notifying user",8b6580dd-f250-4e7f-8d4e-e28bd2ec5801,192.168.1.152
+2026-06-02 15:47:12,pay-service,Warn,Retrying payment...,8b6580dd-f250-4e7f-8d4e-e28bd2ec5801,192.168.1.152
+2026-06-02 15:47:12,pay-service,Error,"Retry failed, order rolled back",8b6580dd-f250-4e7f-8d4e-e28bd2ec5801,192.168.1.152
+2026-06-02 15:47:11,goods-service,Info,Inventory deduction successful,8b6580dd-f250-4e7f-8d4e-e28bd2ec5801,192.168.1.152
+2026-06-02 15:47:11,pay-service,Error,Third-party payment API call failed: connection timeout,8b6580dd-f250-4e7f-8d4e-e28bd2ec5801,192.168.1.152
+2026-06-02 15:47:10,user-service,Info,"Querying user info, uid:1003",8b6580dd-f250-4e7f-8d4e-e28bd2ec5801,192.168.1.152
+2026-06-02 15:47:10,order-service,Info,"Order created successfully, orderId:ORD003",8b6580dd-f250-4e7f-8d4e-e28bd2ec5801,192.168.1.152
+2026-06-02 15:47:09,gateway-service,Info,"Request received, routing to auth-service",8b6580dd-f250-4e7f-8d4e-e28bd2ec5801,192.168.1.152
+2026-06-02 15:47:09,auth-service,Info,"User authentication successful, uid:1003",8b6580dd-f250-4e7f-8d4e-e28bd2ec5801,192.168.1.152
+2026-06-02 15:22:32,pay-service,Error,"Retry failed, order rolled back",42057382-1f4d-441a-8ebd-a12d75e41ab9,192.168.1.3
+2026-06-02 15:22:32,goods-service,Warn,Inventory rollback,42057382-1f4d-441a-8ebd-a12d75e41ab9,192.168.1.3
+2026-06-02 15:22:32,notify-service,Warn,"Payment failed, notifying user",42057382-1f4d-441a-8ebd-a12d75e41ab9,192.168.1.3
+2026-06-02 15:22:31,gateway-service,Info,"Request received, routing to auth-service",42057382-1f4d-441a-8ebd-a12d75e41ab9,192.168.1.3
+2026-06-02 15:22:31,auth-service,Info,"User authentication successful, uid:1003",42057382-1f4d-441a-8ebd-a12d75e41ab9,192.168.1.3
+2026-06-02 15:22:31,user-service,Info,"Querying user info, uid:1003",42057382-1f4d-441a-8ebd-a12d75e41ab9,192.168.1.3
+2026-06-02 15:22:31,order-service,Info,"Order created successfully, orderId:ORD003",42057382-1f4d-441a-8ebd-a12d75e41ab9,192.168.1.3
+2026-06-02 15:22:31,goods-service,Info,Inventory deduction successful,42057382-1f4d-441a-8ebd-a12d75e41ab9,192.168.1.3
+2026-06-02 15:22:31,pay-service,Error,Third-party payment API call failed: connection timeout,42057382-1f4d-441a-8ebd-a12d75e41ab9,192.168.1.3
+2026-06-02 15:22:31,pay-service,Warn,Retrying payment...,42057382-1f4d-441a-8ebd-a12d75e41ab9,192.168.1.3
+2026-06-02 15:22:20,gateway-service,Info,"Request received, routing to auth-service",591a7018-cc31-48fc-969f-54dd6e2dfe7a,192.168.1.0
+2026-06-02 15:22:20,auth-service,Info,"User authentication successful, uid:1002",591a7018-cc31-48fc-969f-54dd6e2dfe7a,192.168.1.0
+2026-06-02 15:22:20,user-service,Info,"Querying user info, uid:1002",591a7018-cc31-48fc-969f-54dd6e2dfe7a,192.168.1.0
+2026-06-02 15:22:20,order-service,Error,Order creation failed: database connection timeout,591a7018-cc31-48fc-969f-54dd6e2dfe7a,192.168.1.0
+2026-06-02 15:22:20,order-service,Warn,Retrying order creation...,591a7018-cc31-48fc-969f-54dd6e2dfe7a,192.168.1.0
+2026-06-02 15:22:20,order-service,Error,"Failed again, error logged",591a7018-cc31-48fc-969f-54dd6e2dfe7a,192.168.1.0
+2026-06-02 15:22:20,notify-service,Warn,"Order creation failed, notifying user",591a7018-cc31-48fc-969f-54dd6e2dfe7a,192.168.1.0
+2026-06-02 14:57:59,notify-service,Warn,"Order creation failed, notifying user",1ae5a4ce-be91-4fec-b02a-ce1b9c085b67,192.168.1.45
+2026-06-02 14:57:58,order-service,Error,"Failed again, error logged",1ae5a4ce-be91-4fec-b02a-ce1b9c085b67,192.168.1.45
+2026-06-02 14:57:57,order-service,Error,Order creation failed: database connection timeout,1ae5a4ce-be91-4fec-b02a-ce1b9c085b67,192.168.1.45
+2026-06-02 14:57:57,order-service,Warn,Retrying order creation...,1ae5a4ce-be91-4fec-b02a-ce1b9c085b67,192.168.1.45
+2026-06-02 14:57:56,auth-service,Info,"User authentication successful, uid:1002",1ae5a4ce-be91-4fec-b02a-ce1b9c085b67,192.168.1.45
+2026-06-02 14:57:56,user-service,Info,"Querying user info, uid:1002",1ae5a4ce-be91-4fec-b02a-ce1b9c085b67,192.168.1.45
+2026-06-02 14:57:55,gateway-service,Info,"Request received, routing to auth-service",1ae5a4ce-be91-4fec-b02a-ce1b9c085b67,192.168.1.45
+2026-06-02 14:17:06,notify-service,Warn,"Order creation failed, notifying user",e093b7bc-1bd6-440d-8e5a-e394c9aab576,192.168.1.231
+2026-06-02 14:17:05,order-service,Warn,Retrying order creation...,e093b7bc-1bd6-440d-8e5a-e394c9aab576,192.168.1.231
+2026-06-02 14:17:05,order-service,Error,"Failed again, error logged",e093b7bc-1bd6-440d-8e5a-e394c9aab576,192.168.1.231
+2026-06-02 14:17:04,user-service,Info,"Querying user info, uid:1002",e093b7bc-1bd6-440d-8e5a-e394c9aab576,192.168.1.231
+2026-06-02 14:17:04,order-service,Error,Order creation failed: database connection timeout,e093b7bc-1bd6-440d-8e5a-e394c9aab576,192.168.1.231
+2026-06-02 14:17:03,auth-service,Info,"User authentication successful, uid:1002",e093b7bc-1bd6-440d-8e5a-e394c9aab576,192.168.1.231
+2026-06-02 14:17:02,gateway-service,Info,"Request received, routing to auth-service",e093b7bc-1bd6-440d-8e5a-e394c9aab576,192.168.1.231
+2026-06-02 13:15:42,order-service,Error,"Failed again, error logged",9608e8c1-95fa-4edb-80bf-6d3eec14c8e8,192.168.1.140
+2026-06-02 13:15:42,notify-service,Warn,"Order creation failed, notifying user",9608e8c1-95fa-4edb-80bf-6d3eec14c8e8,192.168.1.140
+2026-06-02 13:15:41,order-service,Error,Order creation failed: database connection timeout,9608e8c1-95fa-4edb-80bf-6d3eec14c8e8,192.168.1.140
+2026-06-02 13:15:41,order-service,Warn,Retrying order creation...,9608e8c1-95fa-4edb-80bf-6d3eec14c8e8,192.168.1.140
+2026-06-02 13:15:40,auth-service,Info,"User authentication successful, uid:1002",9608e8c1-95fa-4edb-80bf-6d3eec14c8e8,192.168.1.140
+2026-06-02 13:15:40,user-service,Info,"Querying user info, uid:1002",9608e8c1-95fa-4edb-80bf-6d3eec14c8e8,192.168.1.140
+2026-06-02 13:15:39,gateway-service,Info,"Request received, routing to auth-service",9608e8c1-95fa-4edb-80bf-6d3eec14c8e8,192.168.1.140
+2026-06-02 13:09:42,goods-service,Info,Inventory deduction successful,3b3d1305-f16b-4299-b5ae-f795983d43f3,192.168.1.168
+2026-06-02 13:09:42,pay-service,Info,"Payment successful, amount:99.9",3b3d1305-f16b-4299-b5ae-f795983d43f3,192.168.1.168
+2026-06-02 13:09:42,cart-service,Info,Cart cleared,3b3d1305-f16b-4299-b5ae-f795983d43f3,192.168.1.168
+2026-06-02 13:09:42,notify-service,Info,Sending order notification,3b3d1305-f16b-4299-b5ae-f795983d43f3,192.168.1.168
+2026-06-02 13:09:41,gateway-service,Info,"Request received, routing to auth-service",3b3d1305-f16b-4299-b5ae-f795983d43f3,192.168.1.168
+2026-06-02 13:09:41,auth-service,Info,"User authentication successful, uid:1001",3b3d1305-f16b-4299-b5ae-f795983d43f3,192.168.1.168
+2026-06-02 13:09:41,user-service,Info,"Querying user info, uid:1001",3b3d1305-f16b-4299-b5ae-f795983d43f3,192.168.1.168
+2026-06-02 13:09:41,order-service,Info,"Order created successfully, orderId:ORD001",3b3d1305-f16b-4299-b5ae-f795983d43f3,192.168.1.168
+2026-06-02 12:51:12,cart-service,Info,Cart cleared,93a6d51b-0f70-4c9e-8fbc-249ca83192ee,192.168.1.221
+2026-06-02 12:51:12,notify-service,Info,Sending order notification,93a6d51b-0f70-4c9e-8fbc-249ca83192ee,192.168.1.221
+2026-06-02 12:51:11,goods-service,Info,Inventory deduction successful,93a6d51b-0f70-4c9e-8fbc-249ca83192ee,192.168.1.221
+2026-06-02 12:51:11,pay-service,Info,"Payment successful, amount:99.9",93a6d51b-0f70-4c9e-8fbc-249ca83192ee,192.168.1.221
+2026-06-02 12:51:10,user-service,Info,"Querying user info, uid:1001",93a6d51b-0f70-4c9e-8fbc-249ca83192ee,192.168.1.221
+2026-06-02 12:51:10,order-service,Info,"Order created successfully, orderId:ORD001",93a6d51b-0f70-4c9e-8fbc-249ca83192ee,192.168.1.221
+2026-06-02 12:51:09,auth-service,Info,"User authentication successful, uid:1001",93a6d51b-0f70-4c9e-8fbc-249ca83192ee,192.168.1.221
+2026-06-02 12:51:08,gateway-service,Info,"Request received, routing to auth-service",93a6d51b-0f70-4c9e-8fbc-249ca83192ee,192.168.1.221
+2026-06-02 11:47:35,notify-service,Warn,"Order creation failed, notifying user",53b4e2e8-760a-4c18-af37-a2f450cf04ba,192.168.1.236
+2026-06-02 11:47:34,order-service,Error,Order creation failed: database connection timeout,53b4e2e8-760a-4c18-af37-a2f450cf04ba,192.168.1.236
+2026-06-02 11:47:34,order-service,Warn,Retrying order creation...,53b4e2e8-760a-4c18-af37-a2f450cf04ba,192.168.1.236
+2026-06-02 11:47:34,order-service,Error,"Failed again, error logged",53b4e2e8-760a-4c18-af37-a2f450cf04ba,192.168.1.236
+2026-06-02 11:47:33,gateway-service,Info,"Request received, routing to auth-service",53b4e2e8-760a-4c18-af37-a2f450cf04ba,192.168.1.236
+2026-06-02 11:47:33,auth-service,Info,"User authentication successful, uid:1002",53b4e2e8-760a-4c18-af37-a2f450cf04ba,192.168.1.236
+2026-06-02 11:47:33,user-service,Info,"Querying user info, uid:1002",53b4e2e8-760a-4c18-af37-a2f450cf04ba,192.168.1.236
+2026-06-02 11:43:11,order-service,Error,"Failed again, error logged",ffa461e2-c3f5-4aa3-9de8-03d1c2e0d00b,192.168.1.66
+2026-06-02 11:43:11,notify-service,Warn,"Order creation failed, notifying user",ffa461e2-c3f5-4aa3-9de8-03d1c2e0d00b,192.168.1.66
+2026-06-02 11:43:10,order-service,Error,Order creation failed: database connection timeout,ffa461e2-c3f5-4aa3-9de8-03d1c2e0d00b,192.168.1.66
+2026-06-02 11:43:10,order-service,Warn,Retrying order creation...,ffa461e2-c3f5-4aa3-9de8-03d1c2e0d00b,192.168.1.66
+2026-06-02 11:43:09,auth-service,Info,"User authentication successful, uid:1002",ffa461e2-c3f5-4aa3-9de8-03d1c2e0d00b,192.168.1.66
+2026-06-02 11:43:09,user-service,Info,"Querying user info, uid:1002",ffa461e2-c3f5-4aa3-9de8-03d1c2e0d00b,192.168.1.66
+2026-06-02 11:43:08,gateway-service,Info,"Request received, routing to auth-service",ffa461e2-c3f5-4aa3-9de8-03d1c2e0d00b,192.168.1.66
+2026-06-02 11:32:15,goods-service,Warn,Inventory rollback,17ff5378-187b-40de-a29a-3e7ac90c4562,192.168.1.33
+2026-06-02 11:32:15,notify-service,Warn,"Payment failed, notifying user",17ff5378-187b-40de-a29a-3e7ac90c4562,192.168.1.33
+2026-06-02 11:32:14,pay-service,Error,Third-party payment API call failed: connection timeout,17ff5378-187b-40de-a29a-3e7ac90c4562,192.168.1.33
+2026-06-02 11:32:14,pay-service,Warn,Retrying payment...,17ff5378-187b-40de-a29a-3e7ac90c4562,192.168.1.33
+2026-06-02 11:32:14,pay-service,Error,"Retry failed, order rolled back",17ff5378-187b-40de-a29a-3e7ac90c4562,192.168.1.33
+2026-06-02 11:32:13,user-service,Info,"Querying user info, uid:1003",17ff5378-187b-40de-a29a-3e7ac90c4562,192.168.1.33
+2026-06-02 11:32:13,order-service,Info,"Order created successfully, orderId:ORD003",17ff5378-187b-40de-a29a-3e7ac90c4562,192.168.1.33
+2026-06-02 11:32:13,goods-service,Info,Inventory deduction successful,17ff5378-187b-40de-a29a-3e7ac90c4562,192.168.1.33
+2026-06-02 11:32:12,gateway-service,Info,"Request received, routing to auth-service",17ff5378-187b-40de-a29a-3e7ac90c4562,192.168.1.33
+2026-06-02 11:32:12,auth-service,Info,"User authentication successful, uid:1003",17ff5378-187b-40de-a29a-3e7ac90c4562,192.168.1.33
+2026-06-02 10:58:44,auth-service,Info,"User authentication successful, uid:1001",b2a35f6f-9807-427d-bedb-582ed182d736,192.168.1.50
+2026-06-02 10:58:44,user-service,Info,"Querying user info, uid:1001",b2a35f6f-9807-427d-bedb-582ed182d736,192.168.1.50
+2026-06-02 10:58:44,order-service,Info,"Order created successfully, orderId:ORD001",b2a35f6f-9807-427d-bedb-582ed182d736,192.168.1.50
+2026-06-02 10:58:44,goods-service,Info,Inventory deduction successful,b2a35f6f-9807-427d-bedb-582ed182d736,192.168.1.50
+2026-06-02 10:58:44,pay-service,Info,"Payment successful, amount:99.9",b2a35f6f-9807-427d-bedb-582ed182d736,192.168.1.50
+2026-06-02 10:58:44,cart-service,Info,Cart cleared,b2a35f6f-9807-427d-bedb-582ed182d736,192.168.1.50
+2026-06-02 10:58:44,notify-service,Info,Sending order notification,b2a35f6f-9807-427d-bedb-582ed182d736,192.168.1.50
+2026-06-02 10:58:43,gateway-service,Info,"Request received, routing to auth-service",b2a35f6f-9807-427d-bedb-582ed182d736,192.168.1.50
+2026-06-02 10:54:49,order-service,Error,"Failed again, error logged",afed774f-327b-4d48-9680-65b4333335f2,192.168.1.21
+2026-06-02 10:54:49,notify-service,Warn,"Order creation failed, notifying user",afed774f-327b-4d48-9680-65b4333335f2,192.168.1.21
+2026-06-02 10:54:48,user-service,Info,"Querying user info, uid:1002",afed774f-327b-4d48-9680-65b4333335f2,192.168.1.21
+2026-06-02 10:54:48,order-service,Error,Order creation failed: database connection timeout,afed774f-327b-4d48-9680-65b4333335f2,192.168.1.21
+2026-06-02 10:54:48,order-service,Warn,Retrying order creation...,afed774f-327b-4d48-9680-65b4333335f2,192.168.1.21
+2026-06-02 10:54:47,gateway-service,Info,"Request received, routing to auth-service",afed774f-327b-4d48-9680-65b4333335f2,192.168.1.21
+2026-06-02 10:54:47,auth-service,Info,"User authentication successful, uid:1002",afed774f-327b-4d48-9680-65b4333335f2,192.168.1.21
+2026-06-02 10:15:35,order-service,Error,"Failed again, error logged",43b7fa11-c5a4-4baa-aa30-650c4c447bf6,192.168.1.70
+2026-06-02 10:15:35,notify-service,Warn,"Order creation failed, notifying user",43b7fa11-c5a4-4baa-aa30-650c4c447bf6,192.168.1.70
+2026-06-02 10:15:34,order-service,Error,Order creation failed: database connection timeout,43b7fa11-c5a4-4baa-aa30-650c4c447bf6,192.168.1.70
+2026-06-02 10:15:34,order-service,Warn,Retrying order creation...,43b7fa11-c5a4-4baa-aa30-650c4c447bf6,192.168.1.70
+2026-06-02 10:15:33,auth-service,Info,"User authentication successful, uid:1002",43b7fa11-c5a4-4baa-aa30-650c4c447bf6,192.168.1.70
+2026-06-02 10:15:33,user-service,Info,"Querying user info, uid:1002",43b7fa11-c5a4-4baa-aa30-650c4c447bf6,192.168.1.70
+2026-06-02 10:15:32,gateway-service,Info,"Request received, routing to auth-service",43b7fa11-c5a4-4baa-aa30-650c4c447bf6,192.168.1.70
+2026-06-02 09:53:12,notify-service,Warn,"Order creation failed, notifying user",32c847de-d709-42ba-9968-bfd17a76d905,192.168.1.23
+2026-06-02 09:53:11,gateway-service,Info,"Request received, routing to auth-service",32c847de-d709-42ba-9968-bfd17a76d905,192.168.1.23
+2026-06-02 09:53:11,auth-service,Info,"User authentication successful, uid:1002",32c847de-d709-42ba-9968-bfd17a76d905,192.168.1.23
+2026-06-02 09:53:11,user-service,Info,"Querying user info, uid:1002",32c847de-d709-42ba-9968-bfd17a76d905,192.168.1.23
+2026-06-02 09:53:11,order-service,Error,Order creation failed: database connection timeout,32c847de-d709-42ba-9968-bfd17a76d905,192.168.1.23
+2026-06-02 09:53:11,order-service,Warn,Retrying order creation...,32c847de-d709-42ba-9968-bfd17a76d905,192.168.1.23
+2026-06-02 09:53:11,order-service,Error,"Failed again, error logged",32c847de-d709-42ba-9968-bfd17a76d905,192.168.1.23
+2026-06-02 09:36:48,order-service,Error,"Failed again, error logged",4f205018-36e9-4a17-b7d4-dcbddb92664d,192.168.1.62
+2026-06-02 09:36:48,notify-service,Warn,"Order creation failed, notifying user",4f205018-36e9-4a17-b7d4-dcbddb92664d,192.168.1.62
+2026-06-02 09:36:47,user-service,Info,"Querying user info, uid:1002",4f205018-36e9-4a17-b7d4-dcbddb92664d,192.168.1.62
+2026-06-02 09:36:47,order-service,Error,Order creation failed: database connection timeout,4f205018-36e9-4a17-b7d4-dcbddb92664d,192.168.1.62
+2026-06-02 09:36:47,order-service,Warn,Retrying order creation...,4f205018-36e9-4a17-b7d4-dcbddb92664d,192.168.1.62
+2026-06-02 09:36:46,gateway-service,Info,"Request received, routing to auth-service",4f205018-36e9-4a17-b7d4-dcbddb92664d,192.168.1.62
+2026-06-02 09:36:46,auth-service,Info,"User authentication successful, uid:1002",4f205018-36e9-4a17-b7d4-dcbddb92664d,192.168.1.62
+2026-06-02 09:25:11,cart-service,Info,Cart cleared,a8172b85-ccb8-4916-a721-9ab7c47ebd42,192.168.1.167
+2026-06-02 09:25:11,notify-service,Info,Sending order notification,a8172b85-ccb8-4916-a721-9ab7c47ebd42,192.168.1.167
+2026-06-02 09:25:10,pay-service,Info,"Payment successful, amount:99.9",a8172b85-ccb8-4916-a721-9ab7c47ebd42,192.168.1.167
+2026-06-02 09:25:09,order-service,Info,"Order created successfully, orderId:ORD001",a8172b85-ccb8-4916-a721-9ab7c47ebd42,192.168.1.167
+2026-06-02 09:25:09,goods-service,Info,Inventory deduction successful,a8172b85-ccb8-4916-a721-9ab7c47ebd42,192.168.1.167
+2026-06-02 09:25:08,auth-service,Info,"User authentication successful, uid:1001",a8172b85-ccb8-4916-a721-9ab7c47ebd42,192.168.1.167
+2026-06-02 09:25:08,user-service,Info,"Querying user info, uid:1001",a8172b85-ccb8-4916-a721-9ab7c47ebd42,192.168.1.167
+2026-06-02 09:25:07,gateway-service,Info,"Request received, routing to auth-service",a8172b85-ccb8-4916-a721-9ab7c47ebd42,192.168.1.167
+2026-06-02 09:25:03,goods-service,Warn,Inventory rollback,52fb1b4b-6424-4ee4-af25-f56019e45654,192.168.1.177
+2026-06-02 09:25:03,notify-service,Warn,"Payment failed, notifying user",52fb1b4b-6424-4ee4-af25-f56019e45654,192.168.1.177
+2026-06-02 09:25:02,pay-service,Warn,Retrying payment...,52fb1b4b-6424-4ee4-af25-f56019e45654,192.168.1.177
+2026-06-02 09:25:02,pay-service,Error,"Retry failed, order rolled back",52fb1b4b-6424-4ee4-af25-f56019e45654,192.168.1.177
+2026-06-02 09:25:01,goods-service,Info,Inventory deduction successful,52fb1b4b-6424-4ee4-af25-f56019e45654,192.168.1.177
+2026-06-02 09:25:01,pay-service,Error,Third-party payment API call failed: connection timeout,52fb1b4b-6424-4ee4-af25-f56019e45654,192.168.1.177
+2026-06-02 09:25:00,auth-service,Info,"User authentication successful, uid:1003",52fb1b4b-6424-4ee4-af25-f56019e45654,192.168.1.177
+2026-06-02 09:25:00,user-service,Info,"Querying user info, uid:1003",52fb1b4b-6424-4ee4-af25-f56019e45654,192.168.1.177
+2026-06-02 09:25:00,order-service,Info,"Order created successfully, orderId:ORD003",52fb1b4b-6424-4ee4-af25-f56019e45654,192.168.1.177
+2026-06-02 09:24:59,gateway-service,Info,"Request received, routing to auth-service",52fb1b4b-6424-4ee4-af25-f56019e45654,192.168.1.177
+2026-06-02 09:23:26,notify-service,Warn,"Payment failed, notifying user",61662bac-61d3-4420-93cf-c60ffec6f9f4,192.168.1.6
+2026-06-02 09:23:25,gateway-service,Info,"Request received, routing to auth-service",61662bac-61d3-4420-93cf-c60ffec6f9f4,192.168.1.6
+2026-06-02 09:23:25,auth-service,Info,"User authentication successful, uid:1003",61662bac-61d3-4420-93cf-c60ffec6f9f4,192.168.1.6
+2026-06-02 09:23:25,user-service,Info,"Querying user info, uid:1003",61662bac-61d3-4420-93cf-c60ffec6f9f4,192.168.1.6
+2026-06-02 09:23:25,order-service,Info,"Order created successfully, orderId:ORD003",61662bac-61d3-4420-93cf-c60ffec6f9f4,192.168.1.6
+2026-06-02 09:23:25,goods-service,Info,Inventory deduction successful,61662bac-61d3-4420-93cf-c60ffec6f9f4,192.168.1.6
+2026-06-02 09:23:25,pay-service,Error,Third-party payment API call failed: connection timeout,61662bac-61d3-4420-93cf-c60ffec6f9f4,192.168.1.6
+2026-06-02 09:23:25,pay-service,Warn,Retrying payment...,61662bac-61d3-4420-93cf-c60ffec6f9f4,192.168.1.6
+2026-06-02 09:23:25,pay-service,Error,"Retry failed, order rolled back",61662bac-61d3-4420-93cf-c60ffec6f9f4,192.168.1.6
+2026-06-02 09:23:25,goods-service,Warn,Inventory rollback,61662bac-61d3-4420-93cf-c60ffec6f9f4,192.168.1.6
+2026-06-02 09:21:45,notify-service,Warn,"Payment failed, notifying user",449bee97-a227-47da-9124-4286d19bdc6f,192.168.1.244
+2026-06-02 09:21:44,pay-service,Error,"Retry failed, order rolled back",449bee97-a227-47da-9124-4286d19bdc6f,192.168.1.244
+2026-06-02 09:21:44,goods-service,Warn,Inventory rollback,449bee97-a227-47da-9124-4286d19bdc6f,192.168.1.244
+2026-06-02 09:21:43,pay-service,Error,Third-party payment API call failed: connection timeout,449bee97-a227-47da-9124-4286d19bdc6f,192.168.1.244
+2026-06-02 09:21:43,pay-service,Warn,Retrying payment...,449bee97-a227-47da-9124-4286d19bdc6f,192.168.1.244
+2026-06-02 09:21:42,order-service,Info,"Order created successfully, orderId:ORD003",449bee97-a227-47da-9124-4286d19bdc6f,192.168.1.244
+2026-06-02 09:21:42,goods-service,Info,Inventory deduction successful,449bee97-a227-47da-9124-4286d19bdc6f,192.168.1.244
+2026-06-02 09:21:41,auth-service,Info,"User authentication successful, uid:1003",449bee97-a227-47da-9124-4286d19bdc6f,192.168.1.244
+2026-06-02 09:21:41,user-service,Info,"Querying user info, uid:1003",449bee97-a227-47da-9124-4286d19bdc6f,192.168.1.244
+2026-06-02 09:21:40,gateway-service,Info,"Request received, routing to auth-service",449bee97-a227-47da-9124-4286d19bdc6f,192.168.1.244
+2026-06-02 09:18:20,cart-service,Info,Cart cleared,b81da877-db2f-4db5-a8f3-49961df5bf96,192.168.1.12
+2026-06-02 09:18:20,notify-service,Info,Sending order notification,b81da877-db2f-4db5-a8f3-49961df5bf96,192.168.1.12
+2026-06-02 09:18:19,goods-service,Info,Inventory deduction successful,b81da877-db2f-4db5-a8f3-49961df5bf96,192.168.1.12
+2026-06-02 09:18:19,pay-service,Info,"Payment successful, amount:99.9",b81da877-db2f-4db5-a8f3-49961df5bf96,192.168.1.12
+2026-06-02 09:18:18,auth-service,Info,"User authentication successful, uid:1001",b81da877-db2f-4db5-a8f3-49961df5bf96,192.168.1.12
+2026-06-02 09:18:18,user-service,Info,"Querying user info, uid:1001",b81da877-db2f-4db5-a8f3-49961df5bf96,192.168.1.12
+2026-06-02 09:18:18,order-service,Info,"Order created successfully, orderId:ORD001",b81da877-db2f-4db5-a8f3-49961df5bf96,192.168.1.12
+2026-06-02 09:18:17,gateway-service,Info,"Request received, routing to auth-service",b81da877-db2f-4db5-a8f3-49961df5bf96,192.168.1.12
+2026-06-02 08:38:43,notify-service,Warn,"Order creation failed, notifying user",cc45c056-7998-4382-8b3a-636b4e84df67,192.168.1.87
+2026-06-02 08:38:42,order-service,Error,"Failed again, error logged",cc45c056-7998-4382-8b3a-636b4e84df67,192.168.1.87
+2026-06-02 08:38:41,order-service,Error,Order creation failed: database connection timeout,cc45c056-7998-4382-8b3a-636b4e84df67,192.168.1.87
+2026-06-02 08:38:41,order-service,Warn,Retrying order creation...,cc45c056-7998-4382-8b3a-636b4e84df67,192.168.1.87
+2026-06-02 08:38:40,auth-service,Info,"User authentication successful, uid:1002",cc45c056-7998-4382-8b3a-636b4e84df67,192.168.1.87
+2026-06-02 08:38:40,user-service,Info,"Querying user info, uid:1002",cc45c056-7998-4382-8b3a-636b4e84df67,192.168.1.87
+2026-06-02 08:38:39,gateway-service,Info,"Request received, routing to auth-service",cc45c056-7998-4382-8b3a-636b4e84df67,192.168.1.87
+2026-06-02 08:27:36,order-service,Warn,Retrying order creation...,be53b456-a531-421e-896a-856ea8ae434b,192.168.1.164
+2026-06-02 08:27:36,order-service,Error,"Failed again, error logged",be53b456-a531-421e-896a-856ea8ae434b,192.168.1.164
+2026-06-02 08:27:36,notify-service,Warn,"Order creation failed, notifying user",be53b456-a531-421e-896a-856ea8ae434b,192.168.1.164
+2026-06-02 08:27:35,gateway-service,Info,"Request received, routing to auth-service",be53b456-a531-421e-896a-856ea8ae434b,192.168.1.164
+2026-06-02 08:27:35,auth-service,Info,"User authentication successful, uid:1002",be53b456-a531-421e-896a-856ea8ae434b,192.168.1.164
+2026-06-02 08:27:35,user-service,Info,"Querying user info, uid:1002",be53b456-a531-421e-896a-856ea8ae434b,192.168.1.164
+2026-06-02 08:27:35,order-service,Error,Order creation failed: database connection timeout,be53b456-a531-421e-896a-856ea8ae434b,192.168.1.164
+2026-06-02 08:03:01,notify-service,Info,Sending order notification,d0461d8f-dc1c-4dab-9ea3-52b1ff09ab73,192.168.1.184
+2026-06-02 08:03:00,user-service,Info,"Querying user info, uid:1001",d0461d8f-dc1c-4dab-9ea3-52b1ff09ab73,192.168.1.184
+2026-06-02 08:03:00,order-service,Info,"Order created successfully, orderId:ORD001",d0461d8f-dc1c-4dab-9ea3-52b1ff09ab73,192.168.1.184
+2026-06-02 08:03:00,goods-service,Info,Inventory deduction successful,d0461d8f-dc1c-4dab-9ea3-52b1ff09ab73,192.168.1.184
+2026-06-02 08:03:00,pay-service,Info,"Payment successful, amount:99.9",d0461d8f-dc1c-4dab-9ea3-52b1ff09ab73,192.168.1.184
+2026-06-02 08:03:00,cart-service,Info,Cart cleared,d0461d8f-dc1c-4dab-9ea3-52b1ff09ab73,192.168.1.184
+2026-06-02 08:02:59,gateway-service,Info,"Request received, routing to auth-service",d0461d8f-dc1c-4dab-9ea3-52b1ff09ab73,192.168.1.184
+2026-06-02 08:02:59,auth-service,Info,"User authentication successful, uid:1001",d0461d8f-dc1c-4dab-9ea3-52b1ff09ab73,192.168.1.184
+2026-06-02 06:47:55,notify-service,Warn,"Payment failed, notifying user",ec3c9e98-6d50-4a8e-8f49-9bbaf877800f,192.168.1.91
+2026-06-02 06:47:54,pay-service,Warn,Retrying payment...,ec3c9e98-6d50-4a8e-8f49-9bbaf877800f,192.168.1.91
+2026-06-02 06:47:54,pay-service,Error,"Retry failed, order rolled back",ec3c9e98-6d50-4a8e-8f49-9bbaf877800f,192.168.1.91
+2026-06-02 06:47:54,goods-service,Warn,Inventory rollback,ec3c9e98-6d50-4a8e-8f49-9bbaf877800f,192.168.1.91
+2026-06-02 06:47:53,user-service,Info,"Querying user info, uid:1003",ec3c9e98-6d50-4a8e-8f49-9bbaf877800f,192.168.1.91
+2026-06-02 06:47:53,order-service,Info,"Order created successfully, orderId:ORD003",ec3c9e98-6d50-4a8e-8f49-9bbaf877800f,192.168.1.91
+2026-06-02 06:47:53,goods-service,Info,Inventory deduction successful,ec3c9e98-6d50-4a8e-8f49-9bbaf877800f,192.168.1.91
+2026-06-02 06:47:53,pay-service,Error,Third-party payment API call failed: connection timeout,ec3c9e98-6d50-4a8e-8f49-9bbaf877800f,192.168.1.91
+2026-06-02 06:47:52,gateway-service,Info,"Request received, routing to auth-service",ec3c9e98-6d50-4a8e-8f49-9bbaf877800f,192.168.1.91
+2026-06-02 06:47:52,auth-service,Info,"User authentication successful, uid:1003",ec3c9e98-6d50-4a8e-8f49-9bbaf877800f,192.168.1.91
+2026-06-02 06:31:17,cart-service,Info,Cart cleared,dbcae34d-e542-4371-97ad-07cb5117e7e1,192.168.1.241
+2026-06-02 06:31:17,notify-service,Info,Sending order notification,dbcae34d-e542-4371-97ad-07cb5117e7e1,192.168.1.241
+2026-06-02 06:31:16,order-service,Info,"Order created successfully, orderId:ORD001",dbcae34d-e542-4371-97ad-07cb5117e7e1,192.168.1.241
+2026-06-02 06:31:16,goods-service,Info,Inventory deduction successful,dbcae34d-e542-4371-97ad-07cb5117e7e1,192.168.1.241
+2026-06-02 06:31:16,pay-service,Info,"Payment successful, amount:99.9",dbcae34d-e542-4371-97ad-07cb5117e7e1,192.168.1.241
+2026-06-02 06:31:15,gateway-service,Info,"Request received, routing to auth-service",dbcae34d-e542-4371-97ad-07cb5117e7e1,192.168.1.241
+2026-06-02 06:31:15,auth-service,Info,"User authentication successful, uid:1001",dbcae34d-e542-4371-97ad-07cb5117e7e1,192.168.1.241
+2026-06-02 06:31:15,user-service,Info,"Querying user info, uid:1001",dbcae34d-e542-4371-97ad-07cb5117e7e1,192.168.1.241
+2026-06-02 06:20:49,order-service,Warn,Retrying order creation...,add47957-342a-4b7b-b465-38cdf6e843b6,192.168.1.166
+2026-06-02 06:20:49,order-service,Error,"Failed again, error logged",add47957-342a-4b7b-b465-38cdf6e843b6,192.168.1.166
+2026-06-02 06:20:49,notify-service,Warn,"Order creation failed, notifying user",add47957-342a-4b7b-b465-38cdf6e843b6,192.168.1.166
+2026-06-02 06:20:48,gateway-service,Info,"Request received, routing to auth-service",add47957-342a-4b7b-b465-38cdf6e843b6,192.168.1.166
+2026-06-02 06:20:48,auth-service,Info,"User authentication successful, uid:1002",add47957-342a-4b7b-b465-38cdf6e843b6,192.168.1.166
+2026-06-02 06:20:48,user-service,Info,"Querying user info, uid:1002",add47957-342a-4b7b-b465-38cdf6e843b6,192.168.1.166
+2026-06-02 06:20:48,order-service,Error,Order creation failed: database connection timeout,add47957-342a-4b7b-b465-38cdf6e843b6,192.168.1.166
+2026-06-02 06:06:34,notify-service,Warn,"Order creation failed, notifying user",0113854d-edb4-4ef1-b478-0bdd23bddddd,192.168.1.23
+2026-06-02 06:06:33,order-service,Warn,Retrying order creation...,0113854d-edb4-4ef1-b478-0bdd23bddddd,192.168.1.23
+2026-06-02 06:06:33,order-service,Error,"Failed again, error logged",0113854d-edb4-4ef1-b478-0bdd23bddddd,192.168.1.23
+2026-06-02 06:06:32,user-service,Info,"Querying user info, uid:1002",0113854d-edb4-4ef1-b478-0bdd23bddddd,192.168.1.23
+2026-06-02 06:06:32,order-service,Error,Order creation failed: database connection timeout,0113854d-edb4-4ef1-b478-0bdd23bddddd,192.168.1.23
+2026-06-02 06:06:31,gateway-service,Info,"Request received, routing to auth-service",0113854d-edb4-4ef1-b478-0bdd23bddddd,192.168.1.23
+2026-06-02 06:06:31,auth-service,Info,"User authentication successful, uid:1002",0113854d-edb4-4ef1-b478-0bdd23bddddd,192.168.1.23
+2026-06-02 05:35:45,notify-service,Info,Sending order notification,76d1bb4e-e968-4034-a602-1fcea9c84125,192.168.1.66
+2026-06-02 05:35:44,cart-service,Info,Cart cleared,76d1bb4e-e968-4034-a602-1fcea9c84125,192.168.1.66
+2026-06-02 05:35:43,goods-service,Info,Inventory deduction successful,76d1bb4e-e968-4034-a602-1fcea9c84125,192.168.1.66
+2026-06-02 05:35:43,pay-service,Info,"Payment successful, amount:99.9",76d1bb4e-e968-4034-a602-1fcea9c84125,192.168.1.66
+2026-06-02 05:35:42,user-service,Info,"Querying user info, uid:1001",76d1bb4e-e968-4034-a602-1fcea9c84125,192.168.1.66
+2026-06-02 05:35:42,order-service,Info,"Order created successfully, orderId:ORD001",76d1bb4e-e968-4034-a602-1fcea9c84125,192.168.1.66
+2026-06-02 05:35:41,gateway-service,Info,"Request received, routing to auth-service",76d1bb4e-e968-4034-a602-1fcea9c84125,192.168.1.66
+2026-06-02 05:35:41,auth-service,Info,"User authentication successful, uid:1001",76d1bb4e-e968-4034-a602-1fcea9c84125,192.168.1.66
+2026-06-02 05:30:11,cart-service,Info,Cart cleared,db3a937e-ffac-43d7-8544-90f47aad679f,192.168.1.140
+2026-06-02 05:30:11,notify-service,Info,Sending order notification,db3a937e-ffac-43d7-8544-90f47aad679f,192.168.1.140
+2026-06-02 05:30:10,user-service,Info,"Querying user info, uid:1001",db3a937e-ffac-43d7-8544-90f47aad679f,192.168.1.140
+2026-06-02 05:30:10,order-service,Info,"Order created successfully, orderId:ORD001",db3a937e-ffac-43d7-8544-90f47aad679f,192.168.1.140
+2026-06-02 05:30:10,goods-service,Info,Inventory deduction successful,db3a937e-ffac-43d7-8544-90f47aad679f,192.168.1.140
+2026-06-02 05:30:10,pay-service,Info,"Payment successful, amount:99.9",db3a937e-ffac-43d7-8544-90f47aad679f,192.168.1.140
+2026-06-02 05:30:09,gateway-service,Info,"Request received, routing to auth-service",db3a937e-ffac-43d7-8544-90f47aad679f,192.168.1.140
+2026-06-02 05:30:09,auth-service,Info,"User authentication successful, uid:1001",db3a937e-ffac-43d7-8544-90f47aad679f,192.168.1.140
+2026-06-02 05:29:32,pay-service,Error,"Retry failed, order rolled back",e67158e2-5f0b-4b1c-b73a-1ef07d666977,192.168.1.129
+2026-06-02 05:29:32,goods-service,Warn,Inventory rollback,e67158e2-5f0b-4b1c-b73a-1ef07d666977,192.168.1.129
+2026-06-02 05:29:32,notify-service,Warn,"Payment failed, notifying user",e67158e2-5f0b-4b1c-b73a-1ef07d666977,192.168.1.129
+2026-06-02 05:29:31,order-service,Info,"Order created successfully, orderId:ORD003",e67158e2-5f0b-4b1c-b73a-1ef07d666977,192.168.1.129
+2026-06-02 05:29:31,goods-service,Info,Inventory deduction successful,e67158e2-5f0b-4b1c-b73a-1ef07d666977,192.168.1.129
+2026-06-02 05:29:31,pay-service,Error,Third-party payment API call failed: connection timeout,e67158e2-5f0b-4b1c-b73a-1ef07d666977,192.168.1.129
+2026-06-02 05:29:31,pay-service,Warn,Retrying payment...,e67158e2-5f0b-4b1c-b73a-1ef07d666977,192.168.1.129
+2026-06-02 05:29:30,gateway-service,Info,"Request received, routing to auth-service",e67158e2-5f0b-4b1c-b73a-1ef07d666977,192.168.1.129
+2026-06-02 05:29:30,auth-service,Info,"User authentication successful, uid:1003",e67158e2-5f0b-4b1c-b73a-1ef07d666977,192.168.1.129
+2026-06-02 05:29:30,user-service,Info,"Querying user info, uid:1003",e67158e2-5f0b-4b1c-b73a-1ef07d666977,192.168.1.129
+2026-06-02 04:33:26,goods-service,Info,Inventory deduction successful,b2daaf15-8502-4b81-a080-b04983e270ab,192.168.1.76
+2026-06-02 04:33:26,pay-service,Info,"Payment successful, amount:99.9",b2daaf15-8502-4b81-a080-b04983e270ab,192.168.1.76
+2026-06-02 04:33:26,cart-service,Info,Cart cleared,b2daaf15-8502-4b81-a080-b04983e270ab,192.168.1.76
+2026-06-02 04:33:26,notify-service,Info,Sending order notification,b2daaf15-8502-4b81-a080-b04983e270ab,192.168.1.76
+2026-06-02 04:33:25,gateway-service,Info,"Request received, routing to auth-service",b2daaf15-8502-4b81-a080-b04983e270ab,192.168.1.76
+2026-06-02 04:33:25,auth-service,Info,"User authentication successful, uid:1001",b2daaf15-8502-4b81-a080-b04983e270ab,192.168.1.76
+2026-06-02 04:33:25,user-service,Info,"Querying user info, uid:1001",b2daaf15-8502-4b81-a080-b04983e270ab,192.168.1.76
+2026-06-02 04:33:25,order-service,Info,"Order created successfully, orderId:ORD001",b2daaf15-8502-4b81-a080-b04983e270ab,192.168.1.76

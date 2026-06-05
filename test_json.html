@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test JSON Loading</title>
+    <script>
+        async function loadData() {
+            try {
+                console.log("Loading performance_logs.json...");
+                const perfRes = await fetch("performance_logs.json");
+                console.log("Status:", perfRes.status);
+                const perfData = await perfRes.json();
+                console.log("Performance data loaded:", perfData.length, "records");
+                
+                console.log("Loading simulated_microservice_logs.json...");
+                const logsRes = await fetch("simulated_microservice_logs.json");
+                console.log("Status:", logsRes.status);
+                const logsData = await logsRes.json();
+                console.log("Logs data loaded:", logsData.length, "records");
+                
+                console.log("Loading ai_log_analysis_results.json...");
+                const aiRes = await fetch("ai_log_analysis_results.json");
+                console.log("Status:", aiRes.status);
+                const aiData = await aiRes.json();
+                console.log("AI data loaded:", aiData.length, "records");
+                
+                document.getElementById("result").innerHTML = `
+                    <h3>Data Loaded Successfully!</h3>
+                    <p>Performance Logs: ${perfData.length} records</p>
+                    <p>Service Logs: ${logsData.length} records</p>
+                    <p>AI Analysis: ${aiData.length} records</p>
+                    <p>First performance record: ${JSON.stringify(perfData[0], null, 2)}</p>
+                `;
+            } catch (error) {
+                console.error("Error loading data:", error);
+                document.getElementById("result").innerHTML = `<h3>Error: ${error.message}</h3>`;
+            }
+        }
+    </script>
+</head>
+<body onload="loadData()">
+    <h1>JSON Loading Test</h1>
+    <div id="result">Loading...</div>
+</body>
+</html>
